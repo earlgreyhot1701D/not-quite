@@ -71,5 +71,8 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - P1 (Phase 3, under "Input limits + rate limit"): Counter store for rate limits: Upstash Redis via Vercel Marketplace, free tier, longevity check first. If declined: limits stay per-instance best effort and the provider hard limits are the real cap.
 - P2 (Phase 4, under "Spike 15 min: 10 stores"): OpenAI model ID from live docs (supports web_search, not deprecated), same rule as the Nebius line.
 - P3 (Phase 5, as an "if ahead of schedule" shelf, ranked): privacy line on Add receipt; Tally feedback link; iPhone Add to Home Screen tip + manifest; Google Calendar link next to .ics. All are architecture MUSTs missing from this list.
+- P4 (Phase 5): robots.txt (allow pages, Disallow /api/ so crawlers never trigger paid AI calls) + a short llms.txt. agents.txt skipped (only an IETF draft).
+- P5 (Phase 3/4): tiny eval set. Keep the spike's 5 receipts and 10 stores as fixtures/eval/ with expected answers and one script that scores them. Rerun whenever NEBIUS_MODEL_ID or OPENAI_MODEL_ID changes.
+- P6 (Phase 3): code first on pasted text. Regex finds store (first line), date, and total; only call Nebius for fields code can't find. Photos still go to Nebius.
 
 Not now (v2 stubs): login/sync, export, per-item rules, caching policies, text reminders, Docker.
