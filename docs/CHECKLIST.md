@@ -25,7 +25,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] v1 logged in app
 - [x] Desktop phone outline, See an example, tagline, favicon, link preview
 - [x] About button -> clewlabs.org (standing rule) (live Dec 12, PR 3)
-- [ ] Contract (contract/receipt.js) + 2 fixtures (needed before v2)
+- [x] Contract (contract/receipt.js) + 2 fixtures (needed before v2)
 - [ ] Reality check on own phone
 
 ## Phase 2: Feedback gate 2/2/1 (required)
