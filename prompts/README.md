@@ -15,6 +15,12 @@ Every build prompt for Not Quite lives here and is committed with the code it pr
 4. **Report** against the block's QA checkpoint, PASS or FAIL per line.
 5. **Recap:** end with a short recap (what changed, files touched, anything left as a STUB) that Shara can paste back to Claude.
 
+## Branches (every block, no stragglers)
+- Start: `git checkout main && git pull`, then a new branch named for the block (for example `block-02-contract`).
+- One branch per block. Never build on top of an unmerged branch.
+- After Shara (or Claude, on her say-so) merges the PR: `git checkout main && git pull`, delete the block's branch locally and on GitHub (`git branch -d <name> && git push origin --delete <name>`), then `git fetch --prune`.
+- Every recap ends with the output of `git branch -a`. Only `main`, plus any branch with an open PR, should be listed.
+
 Chores (npm install, git commit and push, env setup) are light: no approval gate, just do them and include them in the recap. Strict gates are for spec and build work.
 
 ## Rigor tier (set per block, from the build plan)
