@@ -55,7 +55,7 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | # | Prompt | Checklist line | Status |
 |---|---|---|---|
 | 01 | about-button | About button -> clewlabs.org | done |
-| 02 | contract-fixtures | Contract + 2 fixtures | planned |
+| 02 | contract-fixtures | Contract + 2 fixtures | done |
 | 03 | see-example-first | Ship 1 fix: "See an example first" | planned |
 | 04 | spike-nebius-receipt | Spike 15 min: 5 receipts | planned |
 | 05 | v2-read-receipt-server | Server function, key server-side only | planned |
