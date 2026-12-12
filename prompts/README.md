@@ -60,5 +60,6 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 10 | v3-find-policy | Find-policy server function | planned |
 | 11 | v3-source-label-quote-check | Source label by code, quote check | planned |
 | 12 | v3-holiday-dates | Holiday end dates | planned |
+| 13 | v2-paste-code-first | Code first on pasted text | planned (runs after 07) |
 
 Update the status here (planned, in progress, done) in the same commit as the code.

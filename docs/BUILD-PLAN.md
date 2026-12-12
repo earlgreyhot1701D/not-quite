@@ -191,6 +191,16 @@ QA checkpoint:
 - [ ] Photo never stored
 PASS / FAIL
 
+### Block V2-3b: Code reads pasted text first (prompt `prompts/13-v2-paste-code-first.md`)
+Rigor tier: Full.
+Checklist: "Code first on pasted text". Purposeful determinism: code reads store, date, and total from pasted text; Nebius is only called for what code can't find. Photos still go to Nebius.
+QA checkpoint:
+- [ ] Clean pasted receipt fills Check with zero AI calls
+- [ ] Messy one: one call, code values kept, model fills only the nulls
+- [ ] No guessed year or total
+- [ ] `node scripts/check-parse-text.mjs` passes
+PASS / FAIL
+
 ### Block V2-4: Nebius badge (prompt `prompts/08-v2-nebius-badge.md`)
 Rigor tier: Full.
 Checklist: "Nebius badge from real calls (model, ms, tokens/sec), never hardcoded".
