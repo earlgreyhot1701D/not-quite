@@ -1,4 +1,3 @@
-<!-- Mirror of Shara's living checklist (project files: not-quite/CHECKLIST.md). Keep both in sync. -->
 # Not Quite: Merry Shipmas Checklist (living)
 One list. Work top to bottom. Nothing new gets added without a line here first.
 Final deadline: Sat Dec 19, 11:59 PM PST. Ship-by: Fri Dec 18 night.
@@ -11,13 +10,13 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Pick Open build (Dec 12)
 - [x] Add Nebius Power-Up (Dec 12)
 - [x] Create app project, slug: not-quite
-- [ ] Connect coding agent (Builder MCP, app.merryshipmas.com/api/mcp)
-- [ ] Nebius Token Factory account + API key
-- [ ] Nebius vision model ID from live catalog
+- [x] Connect coding agent (Builder MCP, app.merryshipmas.com/api/mcp) (Antigravity, Dec 12)
+- [x] Nebius Token Factory account + API key (Dec 12; key in password manager, goes into Vercel at Block 05)
+- [x] Nebius vision model ID from live catalog (nvidia/Nemotron-3.5-Super-VL, spike compares DeepSeek-V4.1-Flash-1017; why in docs/DECISIONS.md, Dec 12)
 - [ ] OpenAI key, $25 hard limit, $10 alert, prepaid
-- [ ] Nebius spending limit/alert
+- [x] Nebius spending limit/alert ($5 prepaid balance, budget "Not Quite" $5/month, alerts 50/80/100%, Dec 12)
 - [x] Pick build tool: Antigravity on this repo (Dec 12)
-- [~] Repo github.com/earlgreyhot1701D/not-quite exists, PRIVATE. Make public (Nebius requires)
+- [x] Repo github.com/earlgreyhot1701D/not-quite is PUBLIC (Dec 12)
 
 ## Phase 1: v1 live (built from Shara's own HTML, not the contract/fixtures path)
 - [x] Manual entry, deadline math, urgency, calendar .ics + Google, phone storage
@@ -25,13 +24,13 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] /u.js with slug not-quite
 - [x] v1 logged in app
 - [x] Desktop phone outline, See an example, tagline, favicon, link preview
-- [x] About button -> clewlabs.org (standing rule)
+- [x] About button -> clewlabs.org (standing rule) (live Dec 12, PR 3)
 - [ ] Contract (contract/receipt.js) + 2 fixtures (needed before v2)
 - [ ] Reality check on own phone
 
 ## Phase 2: Feedback gate 2/2/1 (required)
 - [ ] Give 2 tester notes (0/2, due Wed)
-- [x] Receive 2 notes (app shows received 2/2, Dec 12; #2 not yet in docs/FEEDBACK.md)
+- [x] Receive 2 notes (4 received, all 4 logged in docs/FEEDBACK.md Dec 12)
 - [ ] Ship 1 fix: "See an example first", linked to note
 
 ## Phase 3: v2 Nebius reads receipt
@@ -73,6 +72,11 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - P2 (Phase 4, under "Spike 15 min: 10 stores"): OpenAI model ID from live docs (supports web_search, not deprecated), same rule as the Nebius line.
 - P3 (Phase 5, as an "if ahead of schedule" shelf, ranked): privacy line on Add receipt; Tally feedback link; iPhone Add to Home Screen tip + manifest; Google Calendar link next to .ics. All are architecture MUSTs missing from this list.
 - P4 (Phase 5): robots.txt (allow pages, Disallow /api/ so crawlers never trigger paid AI calls) + a short llms.txt. agents.txt skipped (only an IETF draft).
+- P7 (Phase 0): save the public GitHub repo URL on the Not Quite project in the app (Nebius requirement, flagged by Builder MCP Dec 12).
+- P8 (Phase 2, answers notes #2 and #3): fix paste parsing in v1 by code (store without "#1234", item, total, purchase date from the receipt, no guessed year), show a check-before-save preview, and label the result "read by code, check it". Ship WITH the see-example fix as v1.1, linked to all three notes. Pulls the code part of V2-3b forward; Nebius fallback stays in Phase 3.
+- P9 (Phase 2, answers note #4): "Add to calendar" on every card, not only right after saving.
+- P10 (Phase 2 or shelf, answers note #4): backup file. Manage data gets "Save a backup" and "Restore backup" (JSON), plus a plain line that data lives only in this browser.
+- P11 (Phase 2): reply to each of the 4 testers in the app once the fix ships, saying what changed (drafts from Claude, Shara sends).
 - P5 (Phase 3/4): tiny eval set. Keep the spike's 5 receipts and 10 stores as fixtures/eval/ with expected answers and one script that scores them. Rerun whenever NEBIUS_MODEL_ID or OPENAI_MODEL_ID changes.
 
 Not now (v2 stubs): login/sync, export, per-item rules, caching policies, text reminders, Docker.
