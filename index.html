@@ -20,6 +20,8 @@ body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f3ee}
 .try{background:transparent;border:1.5px solid #2b2018;border-radius:15px;min-height:48px;font-size:16px;font-weight:800;color:#2b2018;width:100%;max-width:240px;margin:0 auto}
 .management summary{font-size:14px!important;color:#2b2018;font-weight:600!important}
 .tag .actions .delete{font-size:18px;font-weight:800}
+header.has-about{padding:0 52px}
+.about{position:absolute;right:-4px;display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:44px;padding:0 4px;font-size:13px;font-weight:600;color:#352719;text-decoration:underline}
 </style></head><body><main id="app"></main><script>
 'use strict';
 // Job: Not Quite v1 prototype. List, add, check, save, calendar export. DOM built with textContent only (no innerHTML).
@@ -41,7 +43,7 @@ function go(s){clearTimeout(timer);screen=s;render();window.scrollTo(0,0);app.sc
 function h(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('data-'))e.setAttribute(k,v);else if(k in e&&typeof v!=='string')e[k]=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c instanceof Node?c:document.createTextNode(String(c)))}return e}
 const SVGNS='http://www.w3.org/2000/svg';
 function svg(viewBox,cls,paths,style){const s=document.createElementNS(SVGNS,'svg');s.setAttribute('viewBox',viewBox);s.setAttribute('aria-hidden','true');if(cls)s.setAttribute('class',cls);if(style)s.setAttribute('style',style);for(const p of paths){const el=document.createElementNS(SVGNS,p[0]);for(const[k,v]of Object.entries(p[1]))el.setAttribute(k,v);s.append(el)}return s}
-function head(title,back){return h('header',null,back?h('button',{class:'back','data-go':back,'aria-label':'Back',text:'‹'}):null,h('h1',{text:title}))}
+function head(title,back,extra){return h('header',extra?{class:'has-about'}:null,back?h('button',{class:'back','data-go':back,'aria-label':'Back',text:'‹'}):null,h('h1',{text:title}),extra)}
 function field(label,input,edit){return h('label',{class:'field'},label,input,edit?h('span',{class:'editmark','aria-hidden':'true',text:'✎'}):null)}
 function input(attrs){const i=h('input',attrs);if(attrs.value!=null)i.value=attrs.value;return i}
 function select(name,opts,val){const s=h('select',{name},opts.map(([v,t])=>h('option',{value:v,text:t})));if(val)s.value=val;return s}
@@ -68,7 +70,7 @@ function render(){
   if(done.length)sec.append(h('details',null,h('summary',{text:`Done (${done.length})`}),done.map(r=>h('div',{class:'doneitem'},h('div',null,h('b',{text:r.store}),h('br'),`${r.item||''} · ${r.status}`),h('button',{'data-restore':r.id,text:'Undo'}),h('button',{class:'delete','data-delete':r.id,text:'Delete'})))));
   if(active.length||done.length||!storageOK)sec.append(h('p',{class:'muted',text:storageOK?'Saved on this phone only. Clearing your browser data erases your list.':'Browser storage is unavailable. Your list will be lost when you close this page.'}));
   sec.append(h('div',{class:'foot'},addButton(),h('details',{class:'management'},h('summary',{text:'Manage data'}),records.length?h('button',{class:'delete','data-action':'clear',text:'Clear all data'}):h('button',{class:'link','data-action':'samples',text:'Load sample returns'}))));
-  out.push(head('Not Quite.'),sec);
+  out.push(head('Not Quite.',null,h('a',{class:'about',href:'https://clewlabs.org',target:'_blank',rel:'noopener noreferrer',text:'About'})),sec);
  }else if(screen==='add'){
   out.push(head('Add receipt','home'),h('section',{class:'screen center'},
    h('div',{class:'tag hero'},camera(),h('button',{class:'primary','data-action':'photo',text:'Snap receipt'}),h('input',{id:'photo',type:'file',accept:'image/*',capture:'environment',hidden:true}),h('button',{'data-action':'paste',text:'Paste receipt text'}),h('p',{class:'muted',text:'Take a clear photo of your receipt, or paste the text from it.'})),

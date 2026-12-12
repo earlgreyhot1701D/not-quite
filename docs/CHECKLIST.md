@@ -25,7 +25,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] /u.js with slug not-quite
 - [x] v1 logged in app
 - [x] Desktop phone outline, See an example, tagline, favicon, link preview
-- [ ] About button -> clewlabs.org (standing rule)
+- [x] About button -> clewlabs.org (standing rule)
 - [ ] Contract (contract/receipt.js) + 2 fixtures (needed before v2)
 - [ ] Reality check on own phone
 
