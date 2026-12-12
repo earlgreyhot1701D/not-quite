@@ -52,7 +52,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 
 ## Phase 5: Real users
 - [ ] docs/LAUNCH.md
-- [ ] First X post with live link
+- [x] First X post with live link (Dec 12, @clewlabs)
 - [ ] Outside-event users
 - [ ] Fix where people get stuck
 
