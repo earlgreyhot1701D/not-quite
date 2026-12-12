@@ -1,7 +1,8 @@
 # 05 · v2: read-receipt server function on Nebius
 
-Read `prompts/README.md` first and follow its staged flow and guardrails. Do Stage 1 to 3, then STOP and wait for `APPROVED`.
+Read `prompts/README.md` first and follow its staged flow and guardrails. Send ONE reply with pre-check, risks (with risk level), numbered suggestions, and proposal, then STOP and wait for `APPROVED`. DO NOT refactor other code. End with a recap I can paste back.
 
+**Rigor tier:** Full.
 **Checklist line:** Server function, key server-side only.
 **Needs:** Block 02 (contract) PASS, Spike 04 PASS (ledger line has the model ID).
 

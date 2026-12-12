@@ -1,7 +1,8 @@
 # 06 · v2: input limits, origin check, rate limit
 
-Read `prompts/README.md` first and follow its staged flow and guardrails. Do Stage 1 to 3, then STOP and wait for `APPROVED`.
+Read `prompts/README.md` first and follow its staged flow and guardrails. Send ONE reply with pre-check, risks (with risk level), numbered suggestions, and proposal, then STOP and wait for `APPROVED`. DO NOT refactor other code. End with a recap I can paste back.
 
+**Rigor tier:** Full.
 **Checklist line:** Input limits + rate limit.
 **Needs:** Block 05 PASS. Counter store decision (checklist proposed line P1) approved by Shara.
 

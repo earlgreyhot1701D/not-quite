@@ -1,7 +1,8 @@
 # 04 · Spike: Nebius reads 5 receipts (15 minutes, pass/fail)
 
-Read `prompts/README.md` first and follow its staged flow and guardrails. Do Stage 1 to 3, then STOP and wait for `APPROVED`.
+Read `prompts/README.md` first and follow its staged flow and guardrails. Send ONE reply with pre-check, risks (with risk level), numbered suggestions, and proposal, then STOP and wait for `APPROVED`. DO NOT refactor other code. End with a recap I can paste back.
 
+**Rigor tier:** Spike.
 **Checklist line:** Spike 15 min: 5 receipts, valid JSON, store+date right on 4/5.
 
 ## Rules for a spike

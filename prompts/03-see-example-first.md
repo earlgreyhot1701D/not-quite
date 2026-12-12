@@ -1,7 +1,8 @@
 # 03 · "See an example first" (Phase 2 fix, logs as v1.1)
 
-Read `prompts/README.md` first and follow its staged flow and guardrails. Do Stage 1 to 3, then STOP and wait for `APPROVED`.
+Read `prompts/README.md` first and follow its staged flow and guardrails. Send ONE reply with pre-check, risks (with risk level), numbered suggestions, and proposal, then STOP and wait for `APPROVED`. DO NOT refactor other code. End with a recap I can paste back.
 
+**Rigor tier:** Working.
 **Checklist line:** Ship 1 fix: "See an example first", linked to note.
 **Feedback:** `docs/FEEDBACK.md` #1: "at first I was not sure whether I should add my own purchase or try the example first."
 
@@ -22,8 +23,15 @@ Make the empty Home screen say what to do first. Copy and layout only.
 ## After implementing
 Update `docs/FEEDBACK.md` #1: `Status: fixed in v1.1 (<commit link>)`. Tell Shara to log v1.1 in the app linked to feedback #1.
 
+## Mock-to-build map (live v1 is the look)
+- Hero tag, tagline, bow art: keep as is
+- "See an example" button: keep, becomes step 1, primary
+- "+ Add receipt" footer button: keep, labeled as step 2
+- Hint line after example: new, muted text style that already exists (`.muted`)
+
 ## QA checkpoint
 - Empty Home: step 1 then step 2, one primary button
 - Example loaded: hint line shows; cleared: hint gone
 - Add receipt still works from both empty and full Home
 - FEEDBACK.md updated with commit link
+- Side-by-side screenshot of the changed screen next to the live v1 screen

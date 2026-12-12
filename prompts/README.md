@@ -4,11 +4,27 @@ Every build prompt for Not Quite lives here and is committed with the code it pr
 
 ## How every prompt runs (staged)
 
-1. **Stage 1, PRE-CHECK (read-only).** The agent reads the files named in the prompt plus this README. It changes nothing.
-2. **Stage 2, SUMMARY + SUGGESTIONS.** The agent says what it found, what could break, and its own suggestions (including "this block is not needed" if true).
-3. **Stage 3, PROPOSE.** The agent lists every file it will create or touch, and the exact change for each. Then it **STOPS** and waits.
-4. **Stage 4, Shara replies `APPROVED`** (or edits the proposal).
-5. **Stage 5, IMPLEMENT** only what was approved, then report against the block's QA checkpoint.
+1. **One reply: pre-check + proposal.** The agent reads the files named in the prompt plus this README (read-only while it reads), then answers in ONE reply with:
+   - **Pre-check:** does the code match what the prompt assumes? Anything that differs, in one line each.
+   - **Risks:** what could break, with a **risk level (low / medium / high)** for each proposed change.
+   - **Suggestions:** numbered, so Shara can mark each one incorporate or ignore. "This block is not needed" is a valid suggestion.
+   - **Proposal:** every file it will create or edit, and the change for each.
+   Then it **STOPS**. No separate stop for the pre-check.
+2. **Shara replies** `APPROVED`, or marks suggestions (for example "incorporate 1, 3; ignore 2").
+3. **Implement** only what was approved. The agent creates and edits the files itself.
+4. **Report** against the block's QA checkpoint, PASS or FAIL per line.
+5. **Recap:** end with a short recap (what changed, files touched, anything left as a STUB) that Shara can paste back to Claude.
+
+Chores (npm install, git commit and push, env setup) are light: no approval gate, just do them and include them in the recap. Strict gates are for spec and build work.
+
+## Rigor tier (set per block, from the build plan)
+- **Spike:** does it work, yes or no. No tests, no polish, scratch folder, delete after.
+- **Working:** works and is safe. Only tests that guard a promise or a caught failure.
+- **Full:** survives real users. Security floor, error states, the tests the block lists.
+Rate limiting on outbound calls and try/catch on every fetch apply at every tier.
+
+## UI blocks: like-for-like with the live v1
+The live app at https://not-quite.vercel.app is the locked look. Before a UI block, Claude writes a short mock-to-build map in the prompt (each element: keep / swap in real data / not built yet / drop). The agent builds like-for-like. Improvement ideas go in the numbered suggestions and get built only if Shara marks them. Every UI PASS includes a side-by-side screenshot of the changed screen next to the live v1 screen.
 
 ## Guardrails (paste-in rules, apply to every prompt)
 

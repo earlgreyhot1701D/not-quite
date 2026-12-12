@@ -1,7 +1,8 @@
 # 01 · About button
 
-Read `prompts/README.md` first and follow its staged flow and guardrails. Do Stage 1 to 3, then STOP and wait for `APPROVED`.
+Read `prompts/README.md` first and follow its staged flow and guardrails. Send ONE reply with pre-check, risks (with risk level), numbered suggestions, and proposal, then STOP and wait for `APPROVED`. DO NOT refactor other code. End with a recap I can paste back.
 
+**Rigor tier:** Working.
 **Checklist line:** About button -> clewlabs.org (standing rule).
 
 ## Goal
@@ -17,8 +18,13 @@ Add a small, always-visible "About" link on the Home screen that opens https://c
 - NEVER: a modal, a new screen, new colors.
 - Allowed file: `index.html` only, smallest possible edit.
 
+## Mock-to-build map (live v1 is the look)
+- Home header, list, footer, Manage data: keep as is
+- About link: new, styled like the existing small link button
+
 ## QA checkpoint (report PASS/FAIL on each)
 - About link visible on Home on phone width and in the desktop phone frame
 - Opens clewlabs.org in a new tab with noopener noreferrer
 - No `innerHTML` added
 - Nothing else on the page moved (compare before/after screenshot)
+- Side-by-side screenshot of the changed screen next to the live v1 screen

@@ -70,5 +70,6 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 ## Proposed lines (NOT added until Shara approves)
 - P1 (Phase 3, under "Input limits + rate limit"): Counter store for rate limits: Upstash Redis via Vercel Marketplace, free tier, longevity check first. If declined: limits stay per-instance best effort and the provider hard limits are the real cap.
 - P2 (Phase 4, under "Spike 15 min: 10 stores"): OpenAI model ID from live docs (supports web_search, not deprecated), same rule as the Nebius line.
+- P3 (Phase 5, as an "if ahead of schedule" shelf, ranked): privacy line on Add receipt; Tally feedback link; iPhone Add to Home Screen tip + manifest; Google Calendar link next to .ics. All are architecture MUSTs missing from this list.
 
 Not now (v2 stubs): login/sync, export, per-item rules, caching policies, text reminders, Docker.

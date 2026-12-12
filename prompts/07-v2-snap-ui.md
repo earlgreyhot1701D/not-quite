@@ -1,9 +1,10 @@
 # 07 · v2: snap or upload, fields fill, user confirms
 
-Read `prompts/README.md` first and follow its staged flow and guardrails. Do Stage 1 to 3, then STOP and wait for `APPROVED`.
+Read `prompts/README.md` first and follow its staged flow and guardrails. Send ONE reply with pre-check, risks (with risk level), numbered suggestions, and proposal, then STOP and wait for `APPROVED`. DO NOT refactor other code. End with a recap I can paste back.
 
+**Rigor tier:** Full.
 **Checklist line:** Snap/upload, fields fill, user confirms.
-**Needs:** Blocks 05 and 06 PASS on a preview.
+**Needs:** Block 02 fixtures. Contract first: this block can be built against `fixtures/` in parallel with Blocks 05 and 06, with `lib/api.js` returning the fixture until the server is live. Wiring to the real server needs 05 and 06 PASS on a preview.
 
 ## Stage 1 pre-check: read
 - `index.html`: the `add` screen (`#photo` input, `photo` and `readtext` actions), `start()`, the `loading` and `check` screens, the "Prototype: simulated" banner, `draft` shape
@@ -24,6 +25,13 @@ Read `prompts/README.md` first and follow its staged flow and guardrails. Do Sta
 - Saving without the user tapping Save on the Check screen.
 - Rewriting `render()` or other screens.
 
+## Mock-to-build map (live v1 is the look)
+- Add screen camera art, Snap and Paste buttons: keep as is
+- Loading screen: keep, swap simulated wait for the real call
+- Check screen fields: keep, swap in real data
+- Prototype banner: keep style, change copy (see below)
+- "couldn't read this" note: new, `.muted` style
+
 ## QA checkpoint
 - Snap on iPhone Safari and one Android Chrome: Check screen fills
 - Every field editable before save
@@ -31,3 +39,4 @@ Read `prompts/README.md` first and follow its staged flow and guardrails. Do Sta
 - Airplane mode -> friendly error + Type it in, never blank
 - 429 -> resting copy + Type it in
 - No photo data in storage (check devtools Application tab)
+- Side-by-side screenshot of the changed screen next to the live v1 screen
