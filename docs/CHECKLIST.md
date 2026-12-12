@@ -31,7 +31,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 
 ## Phase 2: Feedback gate 2/2/1 (required)
 - [ ] Give 2 tester notes (0/2, due Wed)
-- [~] Receive 2 notes (1/2, docs/FEEDBACK.md)
+- [x] Receive 2 notes (app shows received 2/2, Dec 12; #2 not yet in docs/FEEDBACK.md)
 - [ ] Ship 1 fix: "See an example first", linked to note
 
 ## Phase 3: v2 Nebius reads receipt
