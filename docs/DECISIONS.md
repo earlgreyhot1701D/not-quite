@@ -28,3 +28,27 @@ One entry per decision: what we chose, why, what we didn't pick, and when to rev
 - Budget: $5 prepaid, no auto-recharge, alerts at 50/80/100%.
 
 **Revisit when:** the spike results come in, a price changes, or Nebius marks either model deprecated. Recheck the model card before each phase.
+
+## DEC-002 · OpenAI model for the v3 policy lookup (Dec 12, 2026)
+
+**Chosen:** `gpt-6-luna` with the Responses API `web_search` tool. The v3 spike (Block 0-P, 10 stores) confirms it. If it gets fewer than 7 of 10 stores right, rerun the spike once on `gpt-6.3-astra` before deciding.
+
+**Why OpenAI and not Gemma:** Shara asked about Gemma (Dec 12). Gemma models can't do Grounding with Google Search, so they can't look up a live policy page and cite it. A model without search would guess policies, which breaks the page-cited rule. Gemini Flash-Lite with grounding would work and has a free tier, but Shara chose to stay with OpenAI.
+
+**Why gpt-6-luna:**
+- OpenAI's model list shows web search among its tools, so it works with the `web_search` tool in the Responses API, which returns `url_citation` annotations (URL, title, position). The quote check needs those.
+- Cheapest current model: $0.10 per 1M input tokens, $0.50 per 1M output (OpenAI pricing, Dec 12). Web search is $10 per 1,000 calls, plus search content tokens at model rates. That's about 1 to 2 cents per lookup, an estimate until the spike measures it.
+- OpenAI describes it as its "most efficient model for focused, high-volume tasks." One store's policy per call fits that.
+- No deprecation notice on the models page.
+
+**Not picked:**
+- `gpt-6.3-astra`: OpenAI's recommended model for web search, but $8 / $40 per 1M tokens, 80 times the price. Kept as the spike fallback only.
+- `gpt-5-search-api`: only for keeping an existing Chat Completions integration. We use Responses.
+- `gpt-4o-search-preview`, `gpt-4o-mini-search-preview` (shut down 2026-07-23), `o4-mini` (shut down 2026-10-23), and the legacy `web_search_preview` tool.
+
+**Settings:**
+- `OPENAI_MODEL_ID` = `gpt-6-luna` (Vercel env, set at Block V3-1)
+- Tool: `web_search` (not `web_search_preview`)
+- Key: `OPENAI_API_KEY`, server-side only. Budget: $25 hard limit, $10 alert, prepaid.
+
+**Revisit when:** the spike results come in, a price changes, or OpenAI posts a deprecation date.

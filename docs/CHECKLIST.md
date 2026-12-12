@@ -17,6 +17,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Nebius spending limit/alert ($5 prepaid balance, budget "Not Quite" $5/month, alerts 50/80/100%, Dec 12)
 - [x] Pick build tool: Antigravity on this repo (Dec 12)
 - [x] Repo github.com/earlgreyhot1701D/not-quite is PUBLIC (Dec 12)
+- [x] Repo URL saved as Nebius proof on the app project (Dec 12, staff check pending; Nebius code lands in v2)
 
 ## Phase 1: v1 live (built from Shara's own HTML, not the contract/fixtures path)
 - [x] Manual entry, deadline math, urgency, calendar .ics + Google, phone storage
@@ -25,7 +26,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] v1 logged in app
 - [x] Desktop phone outline, See an example, tagline, favicon, link preview
 - [x] About button -> clewlabs.org (standing rule) (live Dec 12, PR 3)
-- [x] Contract (contract/receipt.js) + 2 fixtures (needed before v2)
+- [x] Contract (contract/receipt.js) + 2 fixtures (needed before v2) (PR 6, Dec 12)
 - [ ] Reality check on own phone
 
 ## Phase 2: Feedback gate 2/2/1 (required)
@@ -44,6 +45,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [ ] Log v2
 
 ## Phase 4: v3 policy lookup
+- [x] OpenAI model ID from live docs: gpt-6-luna + web_search (DEC-002, Dec 12)
 - [ ] Spike 15 min: 10 stores
 - [ ] Find-policy server function (OpenAI web search)
 - [ ] Source label by code, quote check on real page
@@ -69,10 +71,8 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 
 ## Proposed lines (NOT added until Shara approves)
 - P1 (Phase 3, under "Input limits + rate limit"): Counter store for rate limits: Upstash Redis via Vercel Marketplace, free tier, longevity check first. If declined: limits stay per-instance best effort and the provider hard limits are the real cap.
-- P2 (Phase 4, under "Spike 15 min: 10 stores"): OpenAI model ID from live docs (supports web_search, not deprecated), same rule as the Nebius line.
 - P3 (Phase 5, as an "if ahead of schedule" shelf, ranked): privacy line on Add receipt; Tally feedback link; iPhone Add to Home Screen tip + manifest; Google Calendar link next to .ics. All are architecture MUSTs missing from this list.
 - P4 (Phase 5): robots.txt (allow pages, Disallow /api/ so crawlers never trigger paid AI calls) + a short llms.txt. agents.txt skipped (only an IETF draft).
-- P7 (Phase 0): save the public GitHub repo URL on the Not Quite project in the app (Nebius requirement, flagged by Builder MCP Dec 12).
 - P8 (Phase 2, answers notes #2 and #3): fix paste parsing in v1 by code (store without "#1234", item, total, purchase date from the receipt, no guessed year), show a check-before-save preview, and label the result "read by code, check it". Ship WITH the see-example fix as v1.1, linked to all three notes. Pulls the code part of V2-3b forward; Nebius fallback stays in Phase 3.
 - P9 (Phase 2, answers note #4): "Add to calendar" on every card, not only right after saving.
 - P10 (Phase 2 or shelf, answers note #4): backup file. Manage data gets "Save a backup" and "Restore backup" (JSON), plus a plain line that data lives only in this browser.
