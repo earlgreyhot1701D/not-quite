@@ -7,23 +7,18 @@ body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f3ee}
 /* Compact management controls, with the reference layout preserved. */
 .manage{border:0;background:none;text-decoration:underline;font-size:13px;min-height:44px;padding:8px;color:#392b1e;display:block;margin:auto}.manage-row{display:flex;align-items:center;gap:6px}.manage-row .manage{margin:0;flex:1}.delete{border:0;background:transparent;color:#752b20;font-size:13px;text-decoration:underline;min-width:44px;padding:8px}.doneitem{flex-wrap:wrap}.doneitem>div{flex:1;min-width:100px}.doneitem button{min-height:44px}.tag .actions{align-items:center}.tag .actions .delete{flex:0 0 44px;background:transparent;color:#752b20;border:0;padding:4px;font-size:20px;text-decoration:none}.hero .muted{margin:0}.foot{padding-bottom:0}.management{background:transparent;box-shadow:none;padding:0}.management summary{text-align:center;font-size:12px;font-weight:normal;list-style:none;text-decoration:underline}.management summary::-webkit-details-marker{display:none}.management button{width:100%}.policy .link{display:inline-block}.policy a{display:inline-flex;align-items:center;min-height:44px}.policy strong{display:flex;align-items:center;gap:5px}.policy .field{margin-top:8px}.form .field{grid-template-columns:98px minmax(0,1fr) 20px}.editmark{font-size:16px;pointer-events:none}.sampletools{background:transparent;box-shadow:none}.empty .hero{margin-top:134px}.error:empty,#calmsg:empty{display:none}.checkform .primary{margin-top:auto}.checkform .demo{margin-top:2px}.checkform .field:not(.form .field){font-size:14px}.checkform .field input,.checkform .field select{font-size:16px} .active-list{gap:10px}.active-list .tag:not(.hero){padding-top:10px;padding-bottom:8px}.active-list .actions{margin-top:3px}.active-list .store{font-size:17px}.active-list .date,.active-list .item{font-size:14px}.active-list .pill{font-size:12px;padding:6px 8px}.active-list .muted{margin:0}.active-list .foot{margin-top:auto}.active-list .management summary{padding:8px 0}.hero .primary{min-height:54px} @media(max-width:360px){.tag:not(.hero){padding-left:32px;padding-right:9px}.tag .actions button{font-size:12px}.pill{padding:5px}.hero h2{font-size:27px}.hero{padding-left:17px;padding-right:17px}}
 
-/* Desktop: kraft bag fills the screen, content stays a readable centered column. */
+/* Desktop: mobile-first app shown inside a phone frame, like the approved mockup. */
 @media(min-width:700px){
- body{background:#d8aa72}
- main{max-width:none;width:100%;min-height:100vh;margin:0;border-radius:0;padding:40px 32px 32px;align-items:center}
- main>header,main>section,main>form{width:100%;max-width:560px}
- header{margin-bottom:24px}h1{font-size:34px}
- .store{font-size:20px}.active-list .store{font-size:19px}.active-list .date,.active-list .item{font-size:15px}
- .active-list .pill{font-size:13px;padding:6px 10px}
- .empty .hero{max-width:440px;margin-left:auto;margin-right:auto;width:100%}
- .empty:before{left:40px;right:40px}
- .hero h2{font-size:32px}
- .screen.center .hero{max-width:460px;width:100%;margin-left:auto;margin-right:auto}
- .demo{max-width:460px;margin-left:auto;margin-right:auto;width:100%}
- .foot{max-width:460px;width:100%;margin-left:auto;margin-right:auto}
+ html,body{height:100%}
+ body{background:#f6f3ee;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px 0}
+ main{width:390px;max-width:390px;height:min(844px,calc(100vh - 40px));min-height:0;margin:0;overflow-y:auto;overflow-x:hidden;
+  border:12px solid #141110;border-radius:52px;padding:30px 18px 22px;box-shadow:0 24px 60px #3a28163d,0 0 0 2px #3a3430;scrollbar-width:thin}
+ main::-webkit-scrollbar{width:6px}main::-webkit-scrollbar-thumb{background:#8a6a4580;border-radius:6px}
 }
-@media(min-width:1100px){
- main>header,main>section,main>form{max-width:620px}
+@media(min-width:700px) and (max-height:760px){
+ .empty .hero{margin-top:110px;min-height:300px}
+ .hero{min-height:420px;padding-top:70px}
+ .savedhero{min-height:460px}
 }
 </style></head><body><main id="app"></main><script>
 'use strict';
@@ -40,7 +35,7 @@ const addDays=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*day).toISOString().sl
 const days=s=>Math.round((Date.parse(s+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/day);
 const fmt=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 function persist(){try{localStorage.setItem(key,JSON.stringify(records))}catch{storageOK=false}}
-function go(s){clearTimeout(timer);screen=s;render();window.scrollTo(0,0)}
+function go(s){clearTimeout(timer);screen=s;render();window.scrollTo(0,0);app.scrollTop=0}
 
 // DOM helpers: text always goes through textContent.
 function h(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('data-'))e.setAttribute(k,v);else if(k in e&&typeof v!=='string')e[k]=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c instanceof Node?c:document.createTextNode(String(c)))}return e}
