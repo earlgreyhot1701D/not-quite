@@ -16,7 +16,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [ ] Nebius vision model ID from live catalog
 - [ ] OpenAI key, $25 hard limit, $10 alert, prepaid
 - [ ] Nebius spending limit/alert
-- [ ] Check Lovable credits, pick build tool
+- [x] Pick build tool: Antigravity on this repo (Dec 12)
 - [~] Repo github.com/earlgreyhot1701D/not-quite exists, PRIVATE. Make public (Nebius requires)
 
 ## Phase 1: v1 live (built from Shara's own HTML, not the contract/fixtures path)

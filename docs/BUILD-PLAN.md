@@ -29,7 +29,7 @@ Shared rules every prompt points to: `prompts/README.md`.
 | D2 | Server functions are plain Vercel functions in `/api` (no framework). `package.json` gets `"type": "module"` | Vercel docs: with no framework, any file in `/api` deploys as a function, and plain `.js` needs `"type": "module"` |
 | D3 | Call Nebius and OpenAI with `fetch`, no SDK | Fewer dependencies to longevity-check. The Nebius URL `api.tokenfactory.nebius.com/v1` sits in plain sight in `api/ai-clients.js`, which judges look for |
 | D4 | The Phase 2 fix is logged as **v1.1**, so **v2** stays the Nebius release and **v3** the policy lookup | Matches the checklist's "Log v2" and "Log v3" lines, and gives judges a clean v1 to v3 story (40% of the score is "how far did you move") |
-| D5 | Build tool recommendation: **Antigravity** (or Kiro) on this repo, not Lovable | Lovable defaults to React + Vite and Supabase functions. That means rebuilding a working app and moving server code off Vercel. Your call, it's the open Phase 0 line |
+| D5 | Build tool: **Antigravity on this repo** (Shara picked Dec 12) | Lovable defaults to React + Vite and Supabase functions. That means rebuilding a working app and moving server code off Vercel. |
 | D6 | The Nebius badge is computed on the server from each real response and rendered with `textContent`. No response, no badge | The Nebius brief disqualifies hardcoded or faked badges |
 
 ---
@@ -56,7 +56,7 @@ Shared rules every prompt points to: `prompts/README.md`.
 | Verify against files, not memory | Every prompt starts by reading named files; Nebius and OpenAI facts rechecked live at each spike |
 | Tool longevity check | Verified table above; prompts 04, 06, 09 recheck before use |
 | No model-generated dates; every result carries a page-cited receipt | Code computes deadlines (V3-3); source label + quote check (V3-2) |
-| Present options, wait for your decision, then write the prompt | Partly missed: I pre-wrote prompts tool-agnostic before you picked a tool. If you pick Lovable, I rewrite them. Prompt 06 waits on your P1 answer |
+| Present options, wait for your decision, then write the prompt | Prompts were pre-written before the pick; you picked Antigravity, which they were written for. Prompt 06 still waits on your P1 answer |
 
 ---
 
@@ -83,7 +83,7 @@ These are human steps. No agent prompt.
 
 | Step | What | Done when |
 |---|---|---|
-| 0.1 | Pick build tool (checklist line "Check Lovable credits, pick build tool"). See D5 | Tool named on the checklist |
+| 0.1 | Pick build tool. Done Dec 12: Antigravity | Done |
 | 0.2 | Make the repo public: GitHub, Settings, General, bottom of page, Change visibility | Repo loads logged out |
 | 0.3 | Nebius: create account at dev.nebius.com/token-factory, create an API key | Key saved in your password manager, nowhere else |
 | 0.4 | Nebius spending limit and a $10 alert | Visible in the Nebius billing page |
