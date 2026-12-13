@@ -27,11 +27,11 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Desktop phone outline, See an example, tagline, favicon, link preview
 - [x] About button -> clewlabs.org (standing rule) (live Dec 12, PR 3)
 - [x] Contract (contract/receipt.js) + 2 fixtures (needed before v2) (PR 6, Dec 12)
-- [ ] Reality check on own phone
+- [x] Reality check on own phone (Dec 13, Android; paste bug confirmed, note #5, shots in docs/qa/2026-12-13-phone-check/)
 
 ## Phase 2: Feedback gate 2/2/1 (required)
 - [ ] Give 2 tester notes (0/2, due Wed)
-- [x] Receive 2 notes (4 received, all 4 logged in docs/FEEDBACK.md Dec 12)
+- [x] Receive 2 notes (4 received, all 4 logged in docs/FEEDBACK.md Dec 12; #5 is Shara's own phone check)
 - [ ] Ship 1 fix: "See an example first", linked to note
 
 ## Phase 3: v2 Nebius reads receipt
@@ -73,7 +73,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - P1 (Phase 3, under "Input limits + rate limit"): Counter store for rate limits: Upstash Redis via Vercel Marketplace, free tier, longevity check first. If declined: limits stay per-instance best effort and the provider hard limits are the real cap.
 - P3 (Phase 5, as an "if ahead of schedule" shelf, ranked): privacy line on Add receipt; Tally feedback link; iPhone Add to Home Screen tip + manifest; Google Calendar link next to .ics. All are architecture MUSTs missing from this list.
 - P4 (Phase 5): robots.txt (allow pages, Disallow /api/ so crawlers never trigger paid AI calls) + a short llms.txt. agents.txt skipped (only an IETF draft).
-- P8 (Phase 2, answers notes #2 and #3): fix paste parsing in v1 by code (store without "#1234", item, total, purchase date from the receipt, no guessed year), show a check-before-save preview, and label the result "read by code, check it". Ship WITH the see-example fix as v1.1, linked to all three notes. Pulls the code part of V2-3b forward; Nebius fallback stays in Phase 3.
+- P8 (Phase 2, answers notes #2 and #3): fix paste parsing in v1 by code (split on new lines AND commas; store without "#1234", item, total, purchase date from the receipt, no guessed year; hints stay visible while typing), show a check-before-save preview, and label the result "read by code, check it". Ship WITH the see-example fix as v1.1, linked to all three notes. Pulls the code part of V2-3b forward; Nebius fallback stays in Phase 3.
 - P9 (Phase 2, answers note #4): "Add to calendar" on every card, not only right after saving.
 - P10 (Phase 2 or shelf, answers note #4): backup file. Manage data gets "Save a backup" and "Restore backup" (JSON), plus a plain line that data lives only in this browser.
 - P11 (Phase 2): reply to each of the 4 testers in the app once the fix ships, saying what changed (drafts from Claude, Shara sends).
