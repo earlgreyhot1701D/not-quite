@@ -1,7 +1,7 @@
 # Not Quite: Merry Shipmas Checklist (living)
 One list. Work top to bottom. Nothing new gets added without a line here first.
 Final deadline: Sat Dec 19, 11:59 PM PST. Ship-by: Fri Dec 18 night.
-Entry: Open build (main) + Nebius Power-Up. Updated Dec 12.
+Entry: Open build (main) + Nebius Power-Up. Updated Dec 13.
 Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list: repo docs/CHECKLIST.md).
 
 ## Phase 0: Set up
@@ -33,6 +33,8 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [ ] Give 2 tester notes (0/2, due Wed)
 - [x] Receive 2 notes (4 received, all 4 logged in docs/FEEDBACK.md Dec 12; #5 is Shara's own phone check)
 - [ ] Ship 1 fix: "See an example first", linked to note
+- [ ] Fix paste parsing by code: split on new lines and commas, store without "#1234", hints stay visible, check before save, "read by code" label; ships with the see-example fix as v1.1, linked to notes #2, #3, #5 (approved Dec 13, prompt 14)
+- [ ] Log v1.1 in app (About link, Home gap fix, see-example, paste by code), Shara OKs the text first
 
 ## Phase 3: v2 Nebius reads receipt
 - [ ] Spike 15 min: 5 receipts, valid JSON, store+date right on 4/5
@@ -73,7 +75,6 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - P1 (Phase 3, under "Input limits + rate limit"): Counter store for rate limits: Upstash Redis via Vercel Marketplace, free tier, longevity check first. If declined: limits stay per-instance best effort and the provider hard limits are the real cap.
 - P3 (Phase 5, as an "if ahead of schedule" shelf, ranked): privacy line on Add receipt; Tally feedback link; iPhone Add to Home Screen tip + manifest; Google Calendar link next to .ics. All are architecture MUSTs missing from this list.
 - P4 (Phase 5): robots.txt (allow pages, Disallow /api/ so crawlers never trigger paid AI calls) + a short llms.txt. agents.txt skipped (only an IETF draft).
-- P8 (Phase 2, answers notes #2 and #3): fix paste parsing in v1 by code (split on new lines AND commas; store without "#1234", item, total, purchase date from the receipt, no guessed year; hints stay visible while typing), show a check-before-save preview, and label the result "read by code, check it". Ship WITH the see-example fix as v1.1, linked to all three notes. Pulls the code part of V2-3b forward; Nebius fallback stays in Phase 3.
 - P9 (Phase 2, answers note #4): "Add to calendar" on every card, not only right after saving.
 - P10 (Phase 2 or shelf, answers note #4): backup file. Manage data gets "Save a backup" and "Restore backup" (JSON), plus a plain line that data lives only in this browser.
 - P11 (Phase 2): reply to each of the 4 testers in the app once the fix ships, saying what changed (drafts from Claude, Shara sends).

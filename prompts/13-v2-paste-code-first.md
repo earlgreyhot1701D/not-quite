@@ -6,6 +6,9 @@ Read `prompts/README.md` first and follow its staged flow and guardrails. Send O
 **Checklist line:** Code first on pasted text (store, date, total by code; Nebius only for what code can't find).
 **Needs:** Block 02 (contract), Block 07 (lib/api.js exists).
 
+## Update Dec 13
+`lib/parse-text.js` and `scripts/check-parse-text.mjs` are built earlier, in prompt 14 (v1.1). This block only adds the Nebius fallback: when code misses a field, call `readReceipt({ text })` and merge (code values win, model fills nulls). Do not rebuild the parser; extend its checks only if needed.
+
 ## Why
 Purposeful determinism: code is free, instant, and repeatable. The model is only called for what code can't read. Fewer AI calls also means lower cost and less abuse surface.
 
