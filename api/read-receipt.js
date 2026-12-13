@@ -1,8 +1,8 @@
 // Job: Turn one receipt photo or text into the 5 contract fields via Nebius.
 
 import { validateReadResult } from '../contract/receipt.js';
-import { NebiusError, nebiusChat } from './ai-clients.js';
-import { validateReadInput } from './validate.js';
+import { NebiusError, nebiusChat } from './_ai-clients.js';
+import { validateReadInput } from './_validate.js';
 
 const MAX_BODY_BYTES = 2_200_000;
 const DAY_MS = 86_400_000;
