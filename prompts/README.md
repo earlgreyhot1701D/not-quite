@@ -61,7 +61,7 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 |---|---|---|---|
 | 01 | about-button | About button -> clewlabs.org | done |
 | 02 | contract-fixtures | Contract + 2 fixtures | done |
-| 03 | see-example-first | Ship 1 fix: "See an example first" | in progress (with 14, v1.1) |
+| 03 | see-example-first | Ship 1 fix: "See an example first" | done |
 | 04 | spike-nebius-receipt | Spike 15 min: 5 receipts | planned |
 | 05 | v2-read-receipt-server | Server function, key server-side only | planned |
 | 06 | v2-limits | Input limits + rate limit | planned |
@@ -72,7 +72,7 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 11 | v3-source-label-quote-check | Source label by code, quote check | planned |
 | 12 | v3-holiday-dates | Holiday end dates | planned |
 | 13 | v2-paste-code-first | Code first on pasted text (Nebius fallback only) | planned (runs after 07) |
-| 14 | v1-1-paste-by-code | Fix paste parsing by code (P8) | in progress (with 03, v1.1) |
-| 15 | v1-1-calendar-time | Calendar alert at 9:00 AM (P12, proposed) | in progress (with 03 and 14, v1.1) |
+| 14 | v1-1-paste-by-code | Fix paste parsing by code (P8) | done |
+| 15 | v1-1-calendar-time | Calendar alert at 9:00 AM (P12, proposed) | done |
 
 Update the status here (planned, in progress, done) in the same commit as the code.
