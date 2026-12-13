@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseText } from '../lib/parse-text.js';
+import { parseText, checkHint } from '../lib/parse-text.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -118,12 +118,28 @@ const checks = [
     },
   ],
   [
-    'future date and >2-year-old date rejected via contract',
+    'future date and >2-year-old date rejected via contract with accurate Check hint',
     () => {
       const future = parseText('Target, blanket, 12/14/2026, $24.99', TODAY);
       assert.equal(future.purchaseDate, null);
+      assert.equal(future.purchaseDateRaw, '12/14/2026');
+      assert.equal(
+        checkHint(future),
+        'Read by code. Date "12/14/2026" is in the future or over 2 years old; enter the purchase date. Check each field before saving.'
+      );
       const old = parseText('Target, blanket, 12/12/2024, $24.99', TODAY);
       assert.equal(old.purchaseDate, null);
+      assert.equal(
+        checkHint(old),
+        'Read by code. Date "12/12/2024" is in the future or over 2 years old; enter the purchase date. Check each field before saving.'
+      );
+      const noYear = parseText('Harbor Goods, Knit throw, 12/09', TODAY);
+      assert.equal(
+        checkHint(noYear),
+        'Read by code. Date "12/09" had no year; enter the full date. Check each field before saving.'
+      );
+      const ok = parseText('Zappos, Nike Shoes, 12/13/26, $44.96', TODAY);
+      assert.equal(checkHint(ok), 'Read by code. Check each field before saving.');
     },
   ],
   [

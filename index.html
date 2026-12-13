@@ -25,7 +25,7 @@ header.has-about{padding:0 52px}
 .empty:before{top:-8px}.empty .hero{margin-top:92px}
 </style></head><body><main id="app"></main><script type="module">
 'use strict';
-import { parseText } from './lib/parse-text.js';
+import { parseText, checkHint } from './lib/parse-text.js';
 // Job: Not Quite v1 prototype. List, add, check, save, calendar export. DOM built with textContent only (no innerHTML).
 // STUB v2: real receipt reading (Nebius vision). STUB v3: live policy lookup with source label.
 const app=document.querySelector('#app'),key='not-quite-v2';
@@ -91,7 +91,7 @@ function render(){
   timer=setTimeout(()=>go('check'),1000);
  }else if(screen==='check'){
   const f=h('form',{id:'check',class:'screen checkform'},
-   draft.fromCode?h('p',{class:'muted',text:draft.purchaseDateRaw&&!draft.purchase?`Read by code. Date "${draft.purchaseDateRaw}" had no year; enter the full date. Check each field before saving.`:'Read by code. Check each field before saving.'}):null,
+   draft.fromCode?h('p',{class:'muted',text:checkHint({purchaseDate:draft.purchase||null,purchaseDateRaw:draft.purchaseDateRaw||null})}):null,
    h('div',{class:'tag form'},
     field('Store',input({name:'store',required:true,maxlength:'100',value:draft.store||''}),true),
     field('Item',input({name:'item',required:true,maxlength:'120',value:draft.item||''}),true),
