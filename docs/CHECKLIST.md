@@ -39,7 +39,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Log v1.1 in app via Builder MCP by Antigravity, never by hand (About link, Home gap fix, see-example, paste by code), Shara OKs the text first (logged Dec 13 10:41 as app "v2", linked to @vael, gate 1/1)
 
 ## Phase 3: v2 Nebius reads receipt
-- [x] Spike 15 min: 5 receipts, valid JSON, store+date right on 4/5 (PASS Dec 13: nvidia/Nemotron-3.5-Super-VL with enable_thinking=false, JSON 5/5, store+date 4/5; see docs/LEDGER.md)
+- [x] Spike 15 min: 5 receipts, valid JSON, store+date right on 4/5 (PASS Dec 13, PR 11: nvidia/Nemotron-3.5-Super-VL with enable_thinking=false, JSON 5/5, store+date 4/5; see docs/LEDGER.md)
 - [ ] Server function, key server-side only
 - [ ] Input limits + rate limit
 - [ ] Snap/upload, fields fill, user confirms
