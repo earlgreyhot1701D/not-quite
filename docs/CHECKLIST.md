@@ -30,15 +30,16 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Reality check on own phone (Dec 13, Android; paste bug confirmed, note #5, shots in docs/qa/2026-12-13-phone-check/)
 
 ## Phase 2: Feedback gate 2/2/1 (required)
-- [ ] Give 2 tester notes (0/2, due Wed)
+- [x] Give 2 tester notes (2/2 Dec 13: PatchPilot, Gaokao Sleigh; app shows 2/2 given, 2/2 received, 1/1 linked)
 - [x] Receive 2 notes (4 received, all 4 logged in docs/FEEDBACK.md Dec 12; #5 is Shara's own phone check)
 - [x] Ship 1 fix: "See an example first", linked to note
 - [x] Fix paste parsing by code: split on new lines and commas, store without "#1234", hints stay visible, check before save, "read by code" label; ships with the see-example fix as v1.1, linked to notes #2, #3, #5 (approved Dec 13, prompt 14)
 - [x] Calendar alert fires at 9:00 AM on the reminder day, not 12:00 AM (P12, approved Dec 13, prompt 15)
-- [ ] Log v1.1 in app via Builder MCP by Antigravity, never by hand (About link, Home gap fix, see-example, paste by code), Shara OKs the text first
+- [x] Reply to the 4 testers in the app saying what changed (Claude drafts, Shara sends; approved Dec 13)
+- [x] Log v1.1 in app via Builder MCP by Antigravity, never by hand (About link, Home gap fix, see-example, paste by code), Shara OKs the text first (logged Dec 13 10:41 as app "v2", linked to @vael, gate 1/1)
 
 ## Phase 3: v2 Nebius reads receipt
-- [ ] Spike 15 min: 5 receipts, valid JSON, store+date right on 4/5
+- [x] Spike 15 min: 5 receipts, valid JSON, store+date right on 4/5 (PASS Dec 13: nvidia/Nemotron-3.5-Super-VL with enable_thinking=false, JSON 5/5, store+date 4/5; see docs/LEDGER.md)
 - [ ] Server function, key server-side only
 - [ ] Input limits + rate limit
 - [ ] Snap/upload, fields fill, user confirms
@@ -78,7 +79,6 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - P4 (Phase 5): robots.txt (allow pages, Disallow /api/ so crawlers never trigger paid AI calls) + a short llms.txt. agents.txt skipped (only an IETF draft).
 - P9 (Phase 2, answers note #4): "Add to calendar" on every card, not only right after saving.
 - P10 (Phase 2 or shelf, answers note #4): backup file. Manage data gets "Save a backup" and "Restore backup" (JSON), plus a plain line that data lives only in this browser.
-- P11 (Phase 2): reply to each of the 4 testers in the app once the fix ships, saying what changed (drafts from Claude, Shara sends).
 - P5 (Phase 3/4): tiny eval set. Keep the spike's 5 receipts and 10 stores as fixtures/eval/ with expected answers and one script that scores them. Rerun whenever NEBIUS_MODEL_ID or OPENAI_MODEL_ID changes.
 
 Not now (v2 stubs): login/sync, export, per-item rules, caching policies, text reminders, Docker.

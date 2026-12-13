@@ -8,14 +8,15 @@ Read `prompts/README.md` first and follow its staged flow and guardrails. Send O
 ## Rules for a spike
 - Work in a scratch folder OUTSIDE the repo (for example `~/scratch/nq-spike-nebius/`). Nothing from it gets committed except one ledger line.
 - No tests, no polish. Answer the question, then delete the folder.
-- Key comes from `~/scratch/nq-spike-nebius/.env` (`NEBIUS_API_KEY`, `NEBIUS_BASE_URL`, `NEBIUS_MODEL_ID`). Never print it.
+- Key comes from repo-root `.env` (`NEBIUS_API_KEY`, `NEBIUS_BASE_URL`, `NEBIUS_MODEL_ID`; `.env` is gitignored, never committed). Never print it.
 - Timebox 15 minutes. At 15 minutes, report whatever you have.
 
 ## Stage 1 pre-check
 - Read Nebius docs live (do not trust memory): https://docs.tokenfactory.nebius.com/api-reference/examples/vision-capabilities and https://docs.tokenfactory.nebius.com/ai-models-inference/json
 - Call `GET $NEBIUS_BASE_URL/models` with the key and confirm `NEBIUS_MODEL_ID` is in the list. If it is not, STOP: the ID is wrong or retired.
 - Confirm the model is tagged for image input and JSON mode in the catalog. Do NOT use IDs copied from doc examples (`Qwen/Qwen2-VL-72B-Instruct`, `meta-llama/Meta-Llama-3.1-70B-Instruct`).
-- Ask Shara for the folder with 5 receipt photos (at least one crumpled, one gift receipt).
+- Ask Shara for the folder with 5 receipt images (Amazon order screenshots, emailed receipts, or any paper receipt; crumpled and gift receipts are optional). Never copy receipts into the repo.
+- Test BOTH `nvidia/Nemotron-3.5-Super-VL` and `deepseek-ai/DeepSeek-V4.1-Flash-1017` on the same 5 receipts (DEC-001).
 
 ## Spike script (Node 20+, built-in fetch, no SDK)
 - For each photo: shrink to max 1280 px long edge, JPEG ~0.8 (use `sharp` only inside the scratch folder if needed), base64 data URL.
