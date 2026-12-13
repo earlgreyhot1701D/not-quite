@@ -29,6 +29,8 @@ One entry per decision: what we chose, why, what we didn't pick, and when to rev
 
 **Revisit when:** the spike results come in, a price changes, or Nebius marks either model deprecated. Recheck the model card before each phase.
 
+Confirmed by spike Dec 13 (docs/LEDGER.md): Nemotron PASS, DeepSeek FAIL; requires enable_thinking false.
+
 ## DEC-002 · OpenAI model for the v3 policy lookup (Dec 12, 2026)
 
 **Chosen:** `gpt-6-luna` with the Responses API `web_search` tool. The v3 spike (Block 0-P, 10 stores) confirms it. If it gets fewer than 7 of 10 stores right, rerun the spike once on `gpt-6.3-astra` before deciding.
