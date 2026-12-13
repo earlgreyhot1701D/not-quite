@@ -2,6 +2,8 @@
 
 import { validateReadResult } from '../contract/receipt.js';
 import { NebiusError, nebiusChat } from './_ai-clients.js';
+import { checkOrigin } from './_origin.js';
+import { checkRateLimit } from './_rate-limit.js';
 import { validateReadInput } from './_validate.js';
 
 const MAX_BODY_BYTES = 2_200_000;
@@ -60,7 +62,10 @@ export function DELETE() { return methodNotAllowed(); }
 export function PATCH() { return methodNotAllowed(); }
 
 export async function POST(request) {
-  // STUB: rate limit and origin check land in Block 06
+  const originCheck = checkOrigin(request);
+  if (!originCheck.ok) {
+    return Response.json({ error: originCheck.error }, { status: 403 });
+  }
 
   let rawBody;
   try {
@@ -83,6 +88,14 @@ export async function POST(request) {
   const check = validateReadInput(body);
   if (!check.ok) {
     return Response.json({ error: check.error }, { status: 400 });
+  }
+
+  const rate = await checkRateLimit(request);
+  if (!rate.allowed) {
+    return Response.json(
+      { error: 'Not Quite is resting. You can still add this one by hand.', resting: true },
+      { status: 429 }
+    );
   }
 
   const userContent = body.image
