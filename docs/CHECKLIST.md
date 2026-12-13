@@ -41,7 +41,8 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 ## Phase 3: v2 Nebius reads receipt
 - [x] Spike 15 min: 5 receipts, valid JSON, store+date right on 4/5 (PASS Dec 13, PR 11: nvidia/Nemotron-3.5-Super-VL with enable_thinking=false, JSON 5/5, store+date 4/5; see docs/LEDGER.md)
 - [x] Server function, key server-side only (PR 12, Dec 13; Preview-only Nebius env vars until Block 06 rate limit merges)
-- [ ] Input limits + rate limit
+- [x] Input limits + rate limit (PR 13, Dec 13; Preview QA passed)
+  - [x] P1: Counter store for rate limits: Upstash Redis via Vercel Marketplace, free tier (500k cmds/mo), REST API via fetch (zero new deps)
 - [ ] Snap/upload, fields fill, user confirms
 - [ ] Code first on pasted text: store, date, total by code; Nebius only for what code can't find (approved Dec 12)
 - [ ] Nebius badge from real calls (model, ms, tokens/sec), never hardcoded
@@ -74,7 +75,6 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [ ] Sat Jan 31: keep, v2, or tear down
 
 ## Proposed lines (NOT added until Shara approves)
-- P1 (Phase 3, under "Input limits + rate limit"): Counter store for rate limits: Upstash Redis via Vercel Marketplace, free tier, longevity check first. If declined: limits stay per-instance best effort and the provider hard limits are the real cap.
 - P3 (Phase 5, as an "if ahead of schedule" shelf, ranked): privacy line on Add receipt; Tally feedback link; iPhone Add to Home Screen tip + manifest; Google Calendar link next to .ics. All are architecture MUSTs missing from this list.
 - P4 (Phase 5): robots.txt (allow pages, Disallow /api/ so crawlers never trigger paid AI calls) + a short llms.txt. agents.txt skipped (only an IETF draft).
 - P9 (Phase 2, answers note #4): "Add to calendar" on every card, not only right after saving.
