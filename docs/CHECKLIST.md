@@ -32,8 +32,9 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 ## Phase 2: Feedback gate 2/2/1 (required)
 - [ ] Give 2 tester notes (0/2, due Wed)
 - [x] Receive 2 notes (4 received, all 4 logged in docs/FEEDBACK.md Dec 12; #5 is Shara's own phone check)
-- [ ] Ship 1 fix: "See an example first", linked to note
-- [ ] Fix paste parsing by code: split on new lines and commas, store without "#1234", hints stay visible, check before save, "read by code" label; ships with the see-example fix as v1.1, linked to notes #2, #3, #5 (approved Dec 13, prompt 14)
+- [x] Ship 1 fix: "See an example first", linked to note
+- [x] Fix paste parsing by code: split on new lines and commas, store without "#1234", hints stay visible, check before save, "read by code" label; ships with the see-example fix as v1.1, linked to notes #2, #3, #5 (approved Dec 13, prompt 14)
+- [x] Calendar alert fires at 9:00 AM on the reminder day, not 12:00 AM (P12, approved Dec 13, prompt 15)
 - [ ] Log v1.1 in app via Builder MCP by Antigravity, never by hand (About link, Home gap fix, see-example, paste by code), Shara OKs the text first
 
 ## Phase 3: v2 Nebius reads receipt
@@ -78,7 +79,6 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - P9 (Phase 2, answers note #4): "Add to calendar" on every card, not only right after saving.
 - P10 (Phase 2 or shelf, answers note #4): backup file. Manage data gets "Save a backup" and "Restore backup" (JSON), plus a plain line that data lives only in this browser.
 - P11 (Phase 2): reply to each of the 4 testers in the app once the fix ships, saying what changed (drafts from Claude, Shara sends).
-- P12 (Phase 2, answers note #5): calendar alert fires at 9:00 AM on the reminder day, not 12:00 AM (all-day event used TRIGGER:PT0M). Built in prompt 15 with v1.1; moves into Phase 2 when Shara approves that block.
 - P5 (Phase 3/4): tiny eval set. Keep the spike's 5 receipts and 10 stores as fixtures/eval/ with expected answers and one script that scores them. Rerun whenever NEBIUS_MODEL_ID or OPENAI_MODEL_ID changes.
 
 Not now (v2 stubs): login/sync, export, per-item rules, caching policies, text reminders, Docker.
