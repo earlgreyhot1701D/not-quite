@@ -62,7 +62,7 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 01 | about-button | About button -> clewlabs.org | done |
 | 02 | contract-fixtures | Contract + 2 fixtures | done |
 | 03 | see-example-first | Ship 1 fix: "See an example first" | done |
-| 04 | spike-nebius-receipt | Spike 15 min: 5 receipts | planned |
+| 04 | spike-nebius-receipt | Spike 15 min: 5 receipts | done |
 | 05 | v2-read-receipt-server | Server function, key server-side only | planned |
 | 06 | v2-limits | Input limits + rate limit | planned |
 | 07 | v2-snap-ui | Snap/upload, fields fill, user confirms | planned |
