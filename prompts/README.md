@@ -23,7 +23,7 @@ Every build prompt for Not Quite lives here and is committed with the code it pr
 
 ## Merry Shipmas logging (Builder MCP)
 - Log only versions a user can see: v1.1 (About link, Home gap fix, see-example, paste by code), v2 (Nebius reading), v3 (policy lookup).
-- Before calling `ms_ship_version`, show Shara the exact title and note and wait for her yes. Link the feedback notes the version fixes.
+- The agent logs through the Builder MCP itself. Shara never logs by hand. Before calling `ms_ship_version`, show Shara the exact title and note and wait for her yes, then call it and paste the tool's response in the recap. Link the feedback notes the version fixes.
 - Blocks nobody can see (contract, spikes, limits) end their recap with "No Merry Shipmas log."
 
 Chores (npm install, git commit and push, env setup) are light: no approval gate, just do them and include them in the recap. Strict gates are for spec and build work.
@@ -73,5 +73,6 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 12 | v3-holiday-dates | Holiday end dates | planned |
 | 13 | v2-paste-code-first | Code first on pasted text (Nebius fallback only) | planned (runs after 07) |
 | 14 | v1-1-paste-by-code | Fix paste parsing by code (P8) | in progress (with 03, v1.1) |
+| 15 | v1-1-calendar-time | Calendar alert at 9:00 AM (P12, proposed) | in progress (with 03 and 14, v1.1) |
 
 Update the status here (planned, in progress, done) in the same commit as the code.
