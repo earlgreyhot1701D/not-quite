@@ -21,6 +21,11 @@ Every build prompt for Not Quite lives here and is committed with the code it pr
 - After Shara (or Claude, on her say-so) merges the PR: `git checkout main && git pull`, delete the block's branch locally and on GitHub (`git branch -d <name> && git push origin --delete <name>`), then `git fetch --prune`.
 - Every recap ends with the output of `git branch -a`. Only `main`, plus any branch with an open PR, should be listed.
 
+## Merry Shipmas logging (Builder MCP)
+- Log only versions a user can see: v1.1 (About link, Home gap fix, see-example, paste by code), v2 (Nebius reading), v3 (policy lookup).
+- The agent logs through the Builder MCP itself. Shara never logs by hand. Before calling `ms_ship_version`, show Shara the exact title and note and wait for her yes, then call it and paste the tool's response in the recap. Link the feedback notes the version fixes.
+- Blocks nobody can see (contract, spikes, limits) end their recap with "No Merry Shipmas log."
+
 Chores (npm install, git commit and push, env setup) are light: no approval gate, just do them and include them in the recap. Strict gates are for spec and build work.
 
 ## Rigor tier (set per block, from the build plan)
@@ -56,7 +61,7 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 |---|---|---|---|
 | 01 | about-button | About button -> clewlabs.org | done |
 | 02 | contract-fixtures | Contract + 2 fixtures | done |
-| 03 | see-example-first | Ship 1 fix: "See an example first" | planned |
+| 03 | see-example-first | Ship 1 fix: "See an example first" | in progress (with 14, v1.1) |
 | 04 | spike-nebius-receipt | Spike 15 min: 5 receipts | planned |
 | 05 | v2-read-receipt-server | Server function, key server-side only | planned |
 | 06 | v2-limits | Input limits + rate limit | planned |
@@ -66,6 +71,8 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 10 | v3-find-policy | Find-policy server function | planned |
 | 11 | v3-source-label-quote-check | Source label by code, quote check | planned |
 | 12 | v3-holiday-dates | Holiday end dates | planned |
-| 13 | v2-paste-code-first | Code first on pasted text | planned (runs after 07) |
+| 13 | v2-paste-code-first | Code first on pasted text (Nebius fallback only) | planned (runs after 07) |
+| 14 | v1-1-paste-by-code | Fix paste parsing by code (P8) | in progress (with 03, v1.1) |
+| 15 | v1-1-calendar-time | Calendar alert at 9:00 AM (P12, proposed) | in progress (with 03 and 14, v1.1) |
 
 Update the status here (planned, in progress, done) in the same commit as the code.

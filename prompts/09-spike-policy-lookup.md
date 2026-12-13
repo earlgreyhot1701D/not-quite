@@ -11,7 +11,7 @@ Scratch folder OUTSIDE the repo (`~/scratch/nq-spike-policy/`), key in its `.env
 ## Stage 1 pre-check
 - Read the OpenAI web search guide live: https://developers.openai.com/api/docs/guides/tools-web-search
 - Use the Responses API with `tools: [{ type: "web_search" }]` (not `web_search_preview`).
-- Pick a current model that supports `web_search` from the live models page. Report its ID and confirm it is not marked deprecated or legacy. Do not use `o4-mini` or any `*-search-preview` model (shut down / deprecated per the guide, Dec 2026).
+- Test `gpt-6-luna` (decided in `docs/DECISIONS.md` DEC-002). Confirm on the live models page that it supports `web_search` and is not marked deprecated or legacy. Fallback `gpt-6.3-astra` only if luna gets fewer than 7/10. Do not use `o4-mini` or any `*-search-preview` model (shut down / deprecated per the guide, Dec 2026).
 - Cap tool calls at 2 per lookup if the API offers a control for it (check the docs, report what you used).
 
 ## Script
