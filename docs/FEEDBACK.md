@@ -25,3 +25,10 @@ Peer feedback from Merry Shipmas testers. Each note links to the fix it drove.
 - **What confused you?** "Example list is instantly clear, sorted 4/7/9/20 days. But no notifications — if I do not open app, deadline still passes. A calendar export or reminder would close loop; also data lost if browser cleared is scary."
 - **One thing you loved:** "Tag design with red/amber/green urgency and Returned/Keeping it two-tap decision is perfect — no account, no email inbox access needed."
 - **Status:** open. v1 already has a calendar export, but only right after saving a receipt, so it was missed. Candidate fixes: an Add to calendar button on every card, and a backup/restore file (or an honest storage line) for the data-loss worry.
+
+## #5 · Shara (self, phone check) · Dec 13, 2026, 9:48 AM PT (v1)
+- **Did it work?** Mostly. Save, Return by date, and the calendar export work.
+- **What confused you?** When typing free-form, the hints disappear, so a user has to remember them. The info didn't transfer over: one comma-separated line all went into Store, so I had to fix everything. A user would have to enter everything twice, which isn't useful.
+- **Also seen in the shots:** the demo policy card repeats the whole pasted line as the store name. The calendar alert fires at 12:00 AM on the reminder day.
+- **Screenshots:** `docs/qa/2026-12-13-phone-check/` (before).
+- **Status:** open. Same paste bug as notes #2 and #3, now confirmed on a real phone with a comma-separated line. Candidate fix: proposed line P8 (code-first paste parsing that also splits on commas, plus a check-before-save preview), and hints that stay visible while typing.
