@@ -23,12 +23,14 @@ body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f3ee}
 header.has-about{padding:0 52px}
 .about{position:absolute;right:-4px;display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:44px;padding:0 4px;font-size:13px;font-weight:600;color:#352719;text-decoration:underline}
 .empty:before{top:-8px}.empty .hero{margin-top:92px}
+.nebius-badge{font-size:12px;text-align:center;color:#18130f;background:#fff2da;border:1px solid #9b774f;border-radius:10px;padding:7px 10px;overflow-wrap:anywhere}
 </style></head><body><main id="app"></main><script type="module">
 'use strict';
 import { parseText, checkHint } from './lib/parse-text.js';
 import { needsModelFallback, mergePasteResults } from './lib/merge-paste.js';
 import { shrinkPhoto } from './lib/photo.js';
 import { readReceipt } from './lib/api.js';
+import { nebiusBadge } from './ui/nebius-badge.js';
 // Job: Not Quite v1 prototype. List, add, check, save, calendar export. DOM built with textContent only (no innerHTML).
 // STUB v2: real receipt reading (Nebius vision). STUB v3: live policy lookup with source label.
 const app=document.querySelector('#app'),key='not-quite-v2';
@@ -103,6 +105,7 @@ function render(){
     field('Item',input({name:'item',required:true,maxlength:'120',value:draft.item||''}),true),cantRead('item'),
     field('Purchase date',input({name:'purchase',type:'date',required:true,max:today(),value:draft.purchase||''}),true),cantRead('purchase'),
     field('Total ($)',input({name:'total',type:'number',min:'0',step:'0.01',value:draft.total||''}),true),cantRead('total')),
+   draft.telemetry?nebiusBadge(draft.telemetry):null,
    h('div',{class:'demo'},field('Demo: try a policy result',select('mode',[['official','Store site (simulated)'],['third','Unofficial source (simulated)'],['none','Not found']],draft.mode||'official'))),
    h('div',{id:'policy'}),
    h('div',{id:'deadline-row'},field('Return deadline',input({name:'deadline',type:'date',required:true,value:draft.deadline||''}))),
