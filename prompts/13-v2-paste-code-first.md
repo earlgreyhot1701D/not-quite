@@ -9,7 +9,7 @@ Read `prompts/README.md` first and follow its staged flow and guardrails. Send O
 ## Update Dec 13
 `lib/parse-text.js` and `scripts/check-parse-text.mjs` are built earlier, in prompt 14 (v1.1). This block only adds the Nebius fallback via `lib/merge-paste.js` and hooks in `index.html` (`readtext`, `loading`, `check`):
 - Run `parseText` first. Skip the model when `store`, `purchaseDate`, and `total` are all found, OR when `store` and `total` are found and `purchaseDate` is null with `purchaseDateRaw` present (either missing year or rejected future/too-old date; preserve `checkHint`'s message).
-- Otherwise call `readReceipt({ text, today: today() })` while Loading shows (no 1-second fake timer), merge (`code` wins, model fills only `null`s + missing `item`), and validate via `validateReadResult(..., localToday)`.
+- Otherwise call `readReceipt({ text, today: today() })` while Loading shows (no 1-second fake timer), merge (`code` wins for `store`, `purchaseDate`, and `total`; `model.item ?? code.item` for `item`), and validate via `validateReadResult(..., localToday)`.
 - On failure (429 resting, 503, offline, timeout), still go to Check with the code fields and muted line `"Couldn't reach the receipt reader. Fill in the rest by hand."`
 - Track per-field `draft.source` (`code` or `nebius`) and `draft.telemetry` on `draft` only (never persisted). Label Check `"Read by code"` (no model fill) or `"Read by code and Nebius"` (if model filled any field), and show `"Couldn't read this. Please type it in."` under still-empty fields after fallback.
 

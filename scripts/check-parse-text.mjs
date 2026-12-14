@@ -206,6 +206,37 @@ const checks = [
       assert.equal(merged.usedNebius, true);
     },
   ],
+  [
+    'merge: model item wins over code line-order item guess while code keeps store and date',
+    () => {
+      const codeParsed = parseText('Harbor Goods\nDec 10, 2026\nPaid thirty four fifty for knit throw', TODAY);
+      assert.equal(codeParsed.store, 'Harbor Goods');
+      assert.equal(codeParsed.purchaseDate, '2026-12-10');
+      assert.equal(codeParsed.item, 'Paid thirty four fifty for knit throw');
+      const merged = mergePasteResults(
+        codeParsed,
+        {
+          store: 'Other Store',
+          item: 'knit throw',
+          purchaseDate: '2026-12-01',
+          purchaseDateRaw: 'Dec 1, 2026',
+          total: 34.5,
+        },
+        TODAY
+      );
+      assert.equal(merged.fields.store, 'Harbor Goods');
+      assert.equal(merged.fields.purchaseDate, '2026-12-10');
+      assert.equal(merged.fields.item, 'knit throw');
+      assert.equal(merged.fields.total, 34.5);
+      assert.deepEqual(merged.source, {
+        store: 'code',
+        item: 'nebius',
+        purchaseDate: 'code',
+        total: 'nebius',
+      });
+      assert.equal(merged.usedNebius, true);
+    },
+  ],
 ];
 
 let failed = 0;
