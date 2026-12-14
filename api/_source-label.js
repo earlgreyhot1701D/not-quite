@@ -82,14 +82,14 @@ export function classifySourceLabel({ store, sourceUrl, quoteChecked = false }) 
     return 'notFound';
   }
 
-  if (THIRD_PARTY_KEYWORDS.some((kw) => host.includes(kw))) {
+  const mainLabel = extractMainDomainLabel(host);
+  if (THIRD_PARTY_KEYWORDS.some((kw) => mainLabel.includes(kw))) {
     return 'thirdParty';
   }
 
   const strippedStore = String(store || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   if (!strippedStore) return 'thirdParty';
 
-  const mainLabel = extractMainDomainLabel(host);
   if (mainLabel === strippedStore) {
     return 'store';
   }

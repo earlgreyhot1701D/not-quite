@@ -30,6 +30,7 @@ import { parseText, checkHint } from './lib/parse-text.js';
 import { needsModelFallback, mergePasteResults } from './lib/merge-paste.js';
 import { shrinkPhoto } from './lib/photo.js';
 import { readReceipt, findPolicy } from './lib/api.js';
+import { deadlineFor } from './lib/deadline.js';
 import { nebiusBadge } from './ui/nebius-badge.js';
 // Job: Not Quite v1 prototype. List, add, check, save, calendar export. DOM built with textContent only (no innerHTML).
 // STUB v2: real receipt reading (Nebius vision). STUB v3: live policy lookup with source label.
@@ -43,6 +44,7 @@ const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth
 const addDays=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*day).toISOString().slice(0,10);
 const days=s=>Math.round((Date.parse(s+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/day);
 const fmt=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const fmtFull=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 function persist(){try{localStorage.setItem(key,JSON.stringify(records))}catch{storageOK=false}}
 function go(s){clearTimeout(timer);if(readAbort){readAbort.abort();readAbort=null}if(policyAbort){policyAbort.abort();policyAbort=null}if(s!=='add')addError='';screen=s;render();window.scrollTo(0,0);app.scrollTop=0}
 
@@ -118,7 +120,7 @@ function render(){
   app.replaceChildren(...out);
   policy();
   if(draft.needsPolicyLookup&&draft.store){draft.needsPolicyLookup=false;runPolicyLookup()}
-  f.addEventListener('input',e=>{if(e.target.name==='purchase'&&draft.policy?.kind==='days'&&draft.policy?.days&&f.purchase.value){f.deadline.value=addDays(f.purchase.value,draft.policy.days)}if(e.target.name==='store')policy()});
+  f.addEventListener('input',e=>{if(e.target.name==='purchase'&&draft.policy){const calc=deadlineFor(f.purchase.value,draft.policy);f.deadline.value=calc.deadline||'';draft.deadline=f.deadline.value;policy()}else if(e.target.name==='store')policy()});
   f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const err=app.querySelector('#err');
    d.store=String(d.store).trim().slice(0,100);d.item=String(d.item).trim().slice(0,120);
    if(!d.store||!d.item){err.textContent='Add the store and the item.';return}
@@ -143,7 +145,12 @@ function safeSourceLink(rawUrl){if(typeof rawUrl!=='string'||!rawUrl.trim())retu
 function modeFromLabel(label){return label==='store'?'official':label==='thirdParty'?'third':'none'}
 function policy(){const f=app.querySelector('form');if(!f)return;const s=f.store.value||'the store';
  const dateLabel=f.querySelector('[name=deadline]').closest('label');f.querySelector('#deadline-row').append(dateLabel);
- const p=draft.policy;const q=p?.quote?String(p.quote).slice(0,300):null;const linkEl=p?.sourceUrl?safeSourceLink(p.sourceUrl):null;
+ const p=draft.policy;const q=p?.quote?String(p.quote).slice(0,300):null;const hq=p?.holidayQuote?String(p.holidayQuote).slice(0,300):null;const linkEl=p?.sourceUrl?safeSourceLink(p.sourceUrl):null;
+ const calc=p?deadlineFor(f.purchase.value,p):{deadline:null,basis:null};
+ // windowStart/windowEnd cannot be checked against the page text; displayed so the user can confirm.
+ const holApplies=calc.basis==='holiday'&&p?.endDate;
+ const winNote=p?.windowStart&&p?.windowEnd?` (for purchases ${fmt(p.windowStart)} to ${fmt(p.windowEnd)})`:'';
+ const holLine=holApplies?(p.holidayQuoteChecked?`Holiday return: until ${fmtFull(p.endDate)}${winNote}`:`Possibly until ${fmtFull(p.endDate)}, couldn't verify.${winNote}`):null;
  let box;
  if(draft.policyLoading){
   f.mode.value='none';
@@ -151,22 +158,26 @@ function policy(){const f=app.querySelector('form');if(!f)return;const s=f.store
  }else if(draft.policyError){
   f.mode.value='none';
   box=h('div',{class:'tag policy red'},h('strong',{text:'✕ Enter the deadline'}),draft.policyError,h('div',{id:'manual-date'}),h('a',{href:'https://www.google.com/search?q='+encodeURIComponent(f.store.value+' return policy'),target:'_blank',rel:'noopener noreferrer',text:'Search it yourself'}));
- }else if(p&&p.days&&!p.quoteChecked){
+ }else if(p&&(p.days||holApplies)){
   f.mode.value=modeFromLabel(p.sourceLabel);
-  box=h('div',{class:'tag policy amber'},h('strong',{text:`! Possibly ${p.days} days, couldn't verify. Check the store's site.`}),q?h('p',{class:'small',text:`“${q}”`}):null,linkEl);
- }else if(p&&p.days&&p.quoteChecked&&p.sourceLabel==='store'){
-  f.mode.value='official';
-  box=h('div',{class:'tag policy green'},h('strong',{text:'✓ Found on the store’s site'}),`${p.days} days · from ${s}’s site`,q?h('p',{class:'small',text:`“${q}”`}):null,linkEl);
- }else if(p&&p.days&&p.quoteChecked&&p.sourceLabel==='thirdParty'){
-  f.mode.value='third';
-  box=h('div',{class:'tag policy amber'},h('strong',{text:'! Found only on a third-party site'}),`Possibly ${p.days} days · unofficial source, check before you rely on it`,q?h('p',{class:'small',text:`“${q}”`}):null,linkEl);
+  const activeChecked=holApplies?Boolean(p.holidayQuoteChecked):Boolean(p.quoteChecked);
+  const tone=activeChecked&&p.sourceLabel==='store'?'green':'amber';
+  const heading=holApplies&&!p.days?(p.holidayQuoteChecked?`✓ ${holLine}`:`! ${holLine}`):(!p.quoteChecked?`! Possibly ${p.days} days, couldn't verify. Check the store's site.`:p.sourceLabel==='store'?'✓ Found on the store’s site':'! Found only on a third-party site');
+  const regLine=p.days&&(p.quoteChecked)?(p.sourceLabel==='store'?`${p.days} days · from ${s}’s site`:`Possibly ${p.days} days · unofficial source, check before you rely on it`):null;
+  box=h('div',{class:'tag policy '+tone},
+   h('strong',{text:heading}),
+   regLine,
+   q?h('p',{class:'small',text:`“${q}”`}):null,
+   holApplies&&p.days?h('p',{class:'small'},h('strong',{text:holLine})):null,
+   holApplies&&hq?h('p',{class:'small',text:`“${hq}”`}):null,
+   linkEl);
  }else{
   f.mode.value='none';
   box=h('div',{class:'tag policy red'},h('strong',{text:'✕ Enter the deadline'}),q?h('p',{class:'small',text:`“${q}”`}):"We couldn't find a policy. When's your deadline?",linkEl,h('div',{id:'manual-date'}),h('a',{href:'https://www.google.com/search?q='+encodeURIComponent(f.store.value+' return policy'),target:'_blank',rel:'noopener noreferrer',text:'Search it yourself'}));
  }
  app.querySelector('#policy').replaceChildren(box);
  if(box.querySelector('#manual-date'))box.querySelector('#manual-date').append(dateLabel)}
-async function runPolicyLookup(){const f=app.querySelector('#check');if(!f)return;const store=f.store.value.trim();if(!store){draft.policyError='Add a store name first, then tap Look up policy.';draft.policy=null;draft.policyLoading=false;policy();return}if(policyAbort){policyAbort.abort();policyAbort=null}const ctrl=new AbortController();policyAbort=ctrl;draft.policyLoading=true;draft.policyError='';draft.policy=null;policy();const res=await findPolicy({store,purchaseDate:f.purchase.value||undefined,signal:ctrl.signal});if(ctrl.signal.aborted||res.aborted)return;policyAbort=null;draft.policyLoading=false;if(!res.ok){draft.policy=null;draft.policyError=res.message;f.deadline.value='';draft.deadline='';policy();return}draft.policy=res.policy;draft.mode=modeFromLabel(res.policy.sourceLabel);if(res.policy.kind==='days'&&res.policy.days&&f.purchase.value){f.deadline.value=addDays(f.purchase.value,res.policy.days);draft.deadline=f.deadline.value}else{f.deadline.value='';draft.deadline=''}policy()}
+async function runPolicyLookup(){const f=app.querySelector('#check');if(!f)return;const store=f.store.value.trim();if(!store){draft.policyError='Add a store name first, then tap Look up policy.';draft.policy=null;draft.policyLoading=false;policy();return}if(policyAbort){policyAbort.abort();policyAbort=null}const ctrl=new AbortController();policyAbort=ctrl;draft.policyLoading=true;draft.policyError='';draft.policy=null;policy();const res=await findPolicy({store,purchaseDate:f.purchase.value||undefined,signal:ctrl.signal});if(ctrl.signal.aborted||res.aborted)return;policyAbort=null;draft.policyLoading=false;if(!res.ok){draft.policy=null;draft.policyError=res.message;f.deadline.value='';draft.deadline='';policy();return}draft.policy=res.policy;draft.mode=modeFromLabel(res.policy.sourceLabel);const calc=deadlineFor(f.purchase.value,res.policy);f.deadline.value=calc.deadline||'';draft.deadline=f.deadline.value;policy()}
 function start(manual=false){draft={store:manual?'':'Lumen & Co',item:manual?'':'Table lamp',purchase:manual?'':today(),total:manual?'':'48.00',deadline:'',mode:'none',reminder:'3'};go(manual?'check':'loading')}
 async function readPhoto(file){addError='';draft={store:'',item:'',purchase:'',purchaseDateRaw:'',total:'',deadline:'',mode:'none',reminder:'3',fromPhoto:true,liveRead:true};go('loading');const ctrl=new AbortController();readAbort=ctrl;const shrunk=await shrinkPhoto(file);if(ctrl.signal.aborted)return;if(!shrunk.ok){readAbort=null;addError=shrunk.error;go('add');return}const res=await readReceipt({image:shrunk.dataUrl,today:today(),signal:ctrl.signal});if(ctrl.signal.aborted||res.aborted)return;readAbort=null;if(!res.ok){addError=res.message;go('add');return}const f=res.fields;const purchase=f.purchaseDate||'';draft={store:f.store||'',item:f.item||'',purchase,purchaseDateRaw:f.purchaseDateRaw||'',total:f.total!=null?f.total.toFixed(2):'',deadline:'',mode:'none',reminder:'3',fromPhoto:true,needsPolicyLookup:Boolean(f.store),telemetry:res.telemetry||null,missing:{store:!f.store,item:!f.item,purchase:!purchase,total:f.total==null}};go('check')}
 async function readPaste(t){const parsed=parseText(t,today());const base={store:parsed.store||'',item:parsed.item||'',purchase:parsed.purchaseDate||'',purchaseDateRaw:parsed.purchaseDateRaw||'',total:parsed.total!=null?parsed.total.toFixed(2):'',deadline:'',mode:'none',reminder:'3',fromCode:true,needsPolicyLookup:Boolean(parsed.store),source:parsed.source};if(!needsModelFallback(parsed)){draft=base;go('check');return}draft={...base,liveRead:true};go('loading');const ctrl=new AbortController();readAbort=ctrl;const res=await readReceipt({text:t,today:today(),signal:ctrl.signal});if(ctrl.signal.aborted||res.aborted)return;readAbort=null;if(!res.ok){draft={...base,fallbackTried:true,fallbackFailed:true,missing:{store:!base.store,item:!base.item,purchase:!base.purchase,total:!base.total}};go('check');return}const merged=mergePasteResults(parsed,res.fields,today());const f=merged.fields;const purchase=f.purchaseDate||'';draft={store:f.store||'',item:f.item||'',purchase,purchaseDateRaw:f.purchaseDateRaw||'',total:f.total!=null?f.total.toFixed(2):'',deadline:'',mode:'none',reminder:'3',fromCode:true,fallbackTried:true,usedNebius:merged.usedNebius,needsPolicyLookup:Boolean(f.store),source:merged.source,telemetry:res.telemetry||null,missing:{store:!f.store,item:!f.item,purchase:!purchase,total:f.total==null}};go('check')}

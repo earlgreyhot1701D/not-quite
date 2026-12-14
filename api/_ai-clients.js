@@ -91,12 +91,15 @@ const OPENAI_TIMEOUT_MS = 25_000;
 const FRIENDLY_POLICY_UNAVAILABLE = 'Policy lookup is unavailable right now. Please enter your deadline by hand.';
 
 const POLICY_INSTRUCTIONS =
-  'Find the US retail return policy for the given store using web search, including any active 2026 holiday extended return window. ' +
+  'Find the US retail return policy for the given store using web search, including BOTH the regular return window and any active 2026 holiday extended return window. ' +
   'First write one short sentence summarizing the policy with a citation. ' +
   'Then output ONE fenced ```json block with keys: ' +
-  'kind ("days" | "endDate" | "notFound"), days (integer 1-365 or null), endDate (YYYY-MM-DD or null), ' +
-  'windowStart (YYYY-MM-DD or null), windowEnd (YYYY-MM-DD or null), quote (one short exact verbatim sentence from the policy page, or null). ' +
-  'If the store has no fixed return time limit (for example Nordstrom), set kind to "notFound", days to null, and keep the verbatim quote explaining it. Never invent numbers.';
+  'kind ("days" | "endDate" | "notFound"), days (regular window integer 1-365 or null), ' +
+  'quote (one short exact verbatim sentence from the policy page containing the regular days, or explaining no time limit, or null), ' +
+  'endDate (holiday return end date YYYY-MM-DD or null), windowStart (holiday purchase window start YYYY-MM-DD or null), ' +
+  'windowEnd (holiday purchase window end YYYY-MM-DD or null), ' +
+  'holidayQuote (one short exact verbatim sentence from the policy page containing the holiday end date, or null). ' +
+  'If the store has no fixed return time limit (for example Nordstrom), set kind to "notFound", days to null, and keep quote explaining it. Never invent numbers.';
 
 export class OpenAIError extends Error {
   constructor(message, status = 503, code = 'PROVIDER_ERROR') {

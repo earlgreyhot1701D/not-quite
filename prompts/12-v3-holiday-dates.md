@@ -12,10 +12,12 @@ Read `prompts/README.md` first and follow its staged flow and guardrails. Send O
 - `api/find-policy.js`
 
 ## Files
-- `lib/deadline.js`: Job: compute the deadline from a purchase date and a policy. Days: purchase + days. End date: used only if purchase is inside `windowStart` to `windowEnd`. Both apply: the later date. All-day local dates, no times or time zones. Pure functions, no DOM.
-- Server: `endDate` must parse, be after the purchase date, be within 400 days, and its month name must appear in the checked quote, else dropped.
-- `index.html` hook: use `lib/deadline.js` for AI-filled policies only. Leave manual entry math as it is.
-- `scripts/check-deadline.mjs`: day 0, window start, window end, day after window end, Dec to Jan rollover, leap day.
+- `lib/deadline.js`: Job: compute the deadline from a purchase date and a policy (`deadlineFor(purchase, policy)` -> `{ deadline, basis: 'days' | 'holiday' | null }`). Days: purchase + days. End date: used only if purchase is inside `windowStart` to `windowEnd`. Both apply: the later date. All-day local dates, no times or time zones. Pure functions, no DOM.
+- `api/_ai-clients.js`: Option A prompt asks for both regular (`days`, `quote`) and holiday (`endDate`, `windowStart`, `windowEnd`, `holidayQuote`) in one fenced ` ```json ` block (still 1 call, `max_tool_calls: 2`, `url_citation` only).
+- `api/_source-label.js`: check `return`/`policy`/`coupon`/`deal`/`guide` keywords against `mainLabel` only so `returns.target.com` counts as `store`.
+- `api/find-policy.js`: `endDate` kept only if valid ISO, `purchaseDate` sent, `purchaseDate < endDate <= purchaseDate + 400 days`, `windowStart <= windowEnd`, and `endDate`'s month (name/abbrev/number) appears in `holidayQuote`. Both `quote` and `holidayQuote` capped at 300 chars and verified in parallel (`quoteChecked`, `holidayQuoteChecked`).
+- `index.html` hook: use `deadlineFor` in `runPolicyLookup` and on `purchase` change for AI-filled policies only (manual entry untouched; no default 30 days). Policy box shows regular window + `"Holiday return: until <date> (for purchases <start> to <end>)"` (or `"Possibly until <date>, couldn't verify. (for purchases <start> to <end>)"`) with `holidayQuote`.
+- `scripts/check-deadline.mjs` + `scripts/check-policy.mjs`: day 0, window start, window end, day after window end, Dec to Jan rollover, leap day, both-apply later date, `endDate` guards, and `returns.target.com` -> `store`. Zero live OpenAI calls.
 
 ## QA checkpoint
 - All boundary cases pass, and one deliberately broken case fails

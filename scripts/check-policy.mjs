@@ -216,6 +216,102 @@ const checks = [
       });
     },
   ],
+  [
+    'subdomain returns.target.com is labeled store (keyword checked against mainLabel only)',
+    () => {
+      assert.equal(
+        classifySourceLabel({ store: 'Target', sourceUrl: 'https://returns.target.com/holiday', quoteChecked: false }),
+        'store'
+      );
+    },
+  ],
+  [
+    'holiday endDate guards: before purchase, >400 days, or month missing from holidayQuote are dropped; valid kept',
+    async () => {
+      const noFetch = async () => true;
+      const baseCit = [{ url: 'https://www.clarks.com/en-us/customer-service/returns' }];
+
+      const beforePurchase = await sanitizePolicyResult(
+        {
+          store: 'Clarks',
+          purchaseDate: '2026-12-14',
+          data: {
+            kind: 'endDate',
+            days: 45,
+            quote: 'Standard return window is 45 days.',
+            endDate: '2026-12-01',
+            windowStart: '2026-11-01',
+            windowEnd: '2026-12-24',
+            holidayQuote: 'Holiday returns accepted through December 1, 2026.',
+          },
+          citations: baseCit,
+        },
+        { verifyQuoteFn: noFetch }
+      );
+      assert.equal(beforePurchase.endDate, null);
+      assert.equal(beforePurchase.days, 45);
+
+      const over400 = await sanitizePolicyResult(
+        {
+          store: 'Clarks',
+          purchaseDate: '2026-12-14',
+          data: {
+            kind: 'endDate',
+            days: 45,
+            quote: 'Standard return window is 45 days.',
+            endDate: '2028-02-01',
+            windowStart: '2026-11-01',
+            windowEnd: '2026-12-24',
+            holidayQuote: 'Items can be returned until February 1, 2028.',
+          },
+          citations: baseCit,
+        },
+        { verifyQuoteFn: noFetch }
+      );
+      assert.equal(over400.endDate, null);
+
+      const missingMonth = await sanitizePolicyResult(
+        {
+          store: 'Clarks',
+          purchaseDate: '2026-12-14',
+          data: {
+            kind: 'endDate',
+            days: 45,
+            quote: 'Standard return window is 45 days.',
+            endDate: '2027-01-31',
+            windowStart: '2026-11-01',
+            windowEnd: '2026-12-24',
+            holidayQuote: 'Holiday purchases get extended returns.',
+          },
+          citations: baseCit,
+        },
+        { verifyQuoteFn: noFetch }
+      );
+      assert.equal(missingMonth.endDate, null);
+
+      const validHoliday = await sanitizePolicyResult(
+        {
+          store: 'Clarks',
+          purchaseDate: '2026-12-14',
+          data: {
+            kind: 'endDate',
+            days: 45,
+            quote: 'Standard return window is 45 days.',
+            endDate: '2027-01-31',
+            windowStart: '2026-11-01',
+            windowEnd: '2026-12-24',
+            holidayQuote: 'These items can be returned up to January 31st.',
+          },
+          citations: baseCit,
+        },
+        { verifyQuoteFn: noFetch }
+      );
+      assert.equal(validHoliday.endDate, '2027-01-31');
+      assert.equal(validHoliday.days, 45);
+      assert.equal(validHoliday.quoteChecked, true);
+      assert.equal(validHoliday.holidayQuoteChecked, true);
+    },
+  ],
 ];
 
 let failed = 0;

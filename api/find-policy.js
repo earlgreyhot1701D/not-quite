@@ -9,7 +9,25 @@ import { verifyQuote } from './_verify-quote.js';
 
 const MAX_BODY_BYTES = 4096;
 const MAX_QUOTE_CHARS = 300;
+const MAX_END_DATE_DAYS = 400;
+const DAY_MS = 86_400_000;
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+const MONTH_PATTERNS = [
+  null,
+  /\b(?:jan(?:uary)?|0?1[/-]\d{1,2})\b/i,
+  /\b(?:feb(?:ruary)?|0?2[/-]\d{1,2})\b/i,
+  /\b(?:mar(?:ch)?|0?3[/-]\d{1,2})\b/i,
+  /\b(?:apr(?:il)?|0?4[/-]\d{1,2})\b/i,
+  /\b(?:may|0?5[/-]\d{1,2})\b/i,
+  /\b(?:jun(?:e)?|0?6[/-]\d{1,2})\b/i,
+  /\b(?:jul(?:y)?|0?7[/-]\d{1,2})\b/i,
+  /\b(?:aug(?:ust)?|0?8[/-]\d{1,2})\b/i,
+  /\b(?:sep(?:t(?:ember)?)?|0?9[/-]\d{1,2})\b/i,
+  /\b(?:oct(?:ober)?|10[/-]\d{1,2})\b/i,
+  /\b(?:nov(?:ember)?|11[/-]\d{1,2})\b/i,
+  /\b(?:dec(?:ember)?|12[/-]\d{1,2})\b/i,
+];
 
 function cleanIsoDate(val) {
   if (typeof val !== 'string' || !ISO_DATE_RE.test(val)) return null;
@@ -37,8 +55,43 @@ function cleanDays(rawDays, quote) {
   return re.test(quote) ? rawDays : null;
 }
 
+function monthInQuote(isoDate, quote) {
+  if (!isoDate || !quote) return false;
+  const month = Number(isoDate.slice(5, 7));
+  const pat = MONTH_PATTERNS[month];
+  if (!pat) return false;
+  return pat.test(quote) || quote.includes(`-${isoDate.slice(5, 7)}-`);
+}
+
+function cleanHolidayFields(data, purchaseDate) {
+  // Note: windowStart/windowEnd cannot be verified against the page text by code,
+  // only parsed as ISO dates with windowStart <= windowEnd; endDate is checked against holidayQuote.
+  const endDate = cleanIsoDate(data?.endDate);
+  const windowStart = cleanIsoDate(data?.windowStart);
+  const windowEnd = cleanIsoDate(data?.windowEnd);
+  const holidayQuote = cleanQuote(data?.holidayQuote);
+  const refPurchase = cleanIsoDate(purchaseDate);
+
+  if (!endDate || !refPurchase || !windowStart || !windowEnd || windowStart > windowEnd) {
+    return { endDate: null, windowStart: null, windowEnd: null, holidayQuote: null };
+  }
+
+  const diffDays = Math.round(
+    (Date.parse(`${endDate}T00:00:00Z`) - Date.parse(`${refPurchase}T00:00:00Z`)) / DAY_MS
+  );
+  if (diffDays <= 0 || diffDays > MAX_END_DATE_DAYS) {
+    return { endDate: null, windowStart: null, windowEnd: null, holidayQuote: null };
+  }
+
+  if (!monthInQuote(endDate, holidayQuote)) {
+    return { endDate: null, windowStart: null, windowEnd: null, holidayQuote: null };
+  }
+
+  return { endDate, windowStart, windowEnd, holidayQuote };
+}
+
 export async function sanitizePolicyResult(
-  { store, data, citations },
+  { store, purchaseDate = null, data, citations },
   { verifyQuoteFn = verifyQuote } = {}
 ) {
   const sourceUrl = pickCitation(citations);
@@ -54,28 +107,35 @@ export async function sanitizePolicyResult(
       windowEnd: null,
       quote: null,
       quoteChecked: false,
+      holidayQuote: null,
+      holidayQuoteChecked: false,
       sourceUrl: null,
       sourceLabel: 'notFound',
     };
   }
 
   const days = cleanDays(data?.days, quote);
-  const endDate = cleanIsoDate(data?.endDate);
-  const windowStart = cleanIsoDate(data?.windowStart);
-  const windowEnd = cleanIsoDate(data?.windowEnd);
+  const { endDate, windowStart, windowEnd, holidayQuote } = cleanHolidayFields(data, purchaseDate);
 
-  const rawKind = data?.kind;
   let kind = 'notFound';
-  if (rawKind === 'days' && days !== null) {
-    kind = 'days';
-  } else if (rawKind === 'endDate' && endDate !== null) {
+  if (endDate !== null && days === null) {
     kind = 'endDate';
   } else if (days !== null) {
     kind = 'days';
+  } else if (endDate !== null) {
+    kind = 'endDate';
   }
 
-  const quoteChecked = quote ? await verifyQuoteFn(sourceUrl, quote) : false;
-  const sourceLabel = classifySourceLabel({ store, sourceUrl, quoteChecked });
+  const [quoteChecked, holidayQuoteChecked] = await Promise.all([
+    quote ? verifyQuoteFn(sourceUrl, quote) : Promise.resolve(false),
+    holidayQuote ? verifyQuoteFn(sourceUrl, holidayQuote) : Promise.resolve(false),
+  ]);
+
+  const sourceLabel = classifySourceLabel({
+    store,
+    sourceUrl,
+    quoteChecked: Boolean(quoteChecked || holidayQuoteChecked),
+  });
 
   return {
     kind,
@@ -85,6 +145,8 @@ export async function sanitizePolicyResult(
     windowEnd,
     quote,
     quoteChecked,
+    holidayQuote,
+    holidayQuoteChecked,
     sourceUrl,
     sourceLabel,
   };
@@ -163,6 +225,7 @@ export async function POST(request) {
 
   const policy = await sanitizePolicyResult({
     store: check.store,
+    purchaseDate: typeof body.purchaseDate === 'string' ? body.purchaseDate : null,
     data: searchResult.data,
     citations: searchResult.citations,
   });
