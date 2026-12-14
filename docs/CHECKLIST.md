@@ -46,7 +46,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
   - [x] P14: Production gets the Nebius key only after rate limits merge; verified Dec 13: calls 1-10 = 200, call 11 = 429 resting
 - [x] Snap/upload, fields fill, user confirms (PR 14, Dec 13; photo path wired to /api/read-receipt)
 - [x] Code first on pasted text: store, date, total by code; Nebius only for what code can't find (approved Dec 12; PR 15, Dec 13)
-- [ ] Nebius badge from real calls (model, ms, tokens/sec), never hardcoded
+- [x] Nebius badge from real calls (model, ms, tokens/sec), never hardcoded (PR 16, Dec 13)
 - [ ] Confirm usage in Nebius dashboard
 - [ ] Log v2
 
