@@ -67,7 +67,7 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 06 | v2-limits | Input limits + rate limit | done |
 | 07 | v2-snap-ui | Snap/upload, fields fill, user confirms | done |
 | 08 | v2-nebius-badge | Nebius badge from real calls | done |
-| 09 | spike-policy-lookup | Spike 15 min: 10 stores | planned |
+| 09 | spike-policy-lookup | Spike 15 min: 10 stores | done |
 | 10 | v3-find-policy | Find-policy server function | planned |
 | 11 | v3-source-label-quote-check | Source label by code, quote check | planned |
 | 12 | v3-holiday-dates | Holiday end dates | planned |
