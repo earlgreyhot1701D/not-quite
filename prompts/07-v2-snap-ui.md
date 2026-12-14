@@ -13,12 +13,12 @@ Read `prompts/README.md` first and follow its staged flow and guardrails. Send O
 
 ## Files
 - `lib/photo.js`: Job: shrink a photo on the phone before upload. Canvas, max 1280 px long edge, JPEG quality 0.8, step down to stay under 1.5 MB. Handles HEIC by letting the browser decode; if decode fails, return a friendly error.
-- `lib/api.js`: Job: call the server with try/catch and friendly errors. `readReceipt({ image } | { text })` -> `{ ok, fields, telemetry }` or `{ ok: false, resting, message }`. 20 s timeout. Never throws to the caller. Validates input size client-side first.
-- `index.html` hooks only: load the two scripts (`<script type="module">` or plain, your suggestion), replace the simulated path in the `photo` change handler and `readtext` action with `readReceipt`, map fields into `draft` (`purchaseDate` -> `purchase`), then go to `check`.
-- Unreadable fields: empty input with a muted "couldn't read this" note. Never fill a guess.
-- Errors and `resting`: friendly message on the Add screen plus a "Type it in" button that calls the existing manual path.
-- Copy: the banner changes to "Receipt reading is live. Store policy lookup is still simulated." until v3.
-- Keep `telemetry` on `draft` (not saved to storage) for Block 08.
+- `lib/api.js`: Job: call the server with try/catch and friendly errors. `readReceipt({ image, text, today, signal })` -> `{ ok, fields, telemetry }` or `{ ok: false, resting, message }`. 20 s timeout. Never throws to the caller. Validates input size client-side first. Maps 429 resting (exact server copy), 400, 403, 502, 503, timeout, and offline to friendly messages.
+- `index.html` hooks only (photo path only; do NOT touch paste screen, `readtext`, `parseText`, or `checkHint`): ES module imports for `lib/photo.js` and `lib/api.js`; replace the simulated photo path in the `#photo` change handler with `shrinkPhoto` -> `loading` (no 1-second fake timer on photo path; muted line `"Policy lookup is still simulated"`) -> `readReceipt` (sending local `today` `YYYY-MM-DD`) -> map fields into `draft` (`purchaseDate` -> `purchase`, `purchaseDateRaw` kept on `draft`, `total` -> string, `deadline = purchase + 30 days` only if `purchase` is present, else empty) -> `check`.
+- Unreadable (`null`) fields: empty input with a muted `"Couldn't read this. Please type it in."` note under that field. Never fill a guess or default purchase date to today.
+- Errors and `resting`: friendly message on the Add screen (for 429, exact `"Not Quite is resting. You can still add this one by hand."`) plus a `"Type it in"` button that calls `start(true)`.
+- Copy: the Add banner changes to `"Receipt reading is live. Store policy lookup is still simulated."` until v3.
+- Keep `telemetry` on `draft` only (`save()` must never copy `telemetry` or photo data to `localStorage`) for Block 08.
 
 ## NEVER
 - Storing the photo anywhere (no localStorage, no IndexedDB).

@@ -43,7 +43,8 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Server function, key server-side only (PR 12, Dec 13; Preview-only Nebius env vars until Block 06 rate limit merges)
 - [x] Input limits + rate limit (PR 13, Dec 13; Preview QA passed)
   - [x] P1: Counter store for rate limits: Upstash Redis via Vercel Marketplace, free tier (500k cmds/mo), REST API via fetch (zero new deps)
-- [ ] Snap/upload, fields fill, user confirms
+  - [x] P14: Production gets the Nebius key only after rate limits merge; verified Dec 13: calls 1-10 = 200, call 11 = 429 resting
+- [x] Snap/upload, fields fill, user confirms (PR 14, Dec 13; photo path wired to /api/read-receipt)
 - [ ] Code first on pasted text: store, date, total by code; Nebius only for what code can't find (approved Dec 12)
 - [ ] Nebius badge from real calls (model, ms, tokens/sec), never hardcoded
 - [ ] Confirm usage in Nebius dashboard

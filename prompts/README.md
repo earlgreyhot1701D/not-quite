@@ -65,7 +65,7 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 04 | spike-nebius-receipt | Spike 15 min: 5 receipts | done |
 | 05 | v2-read-receipt-server | Server function, key server-side only | done |
 | 06 | v2-limits | Input limits + rate limit | done |
-| 07 | v2-snap-ui | Snap/upload, fields fill, user confirms | planned |
+| 07 | v2-snap-ui | Snap/upload, fields fill, user confirms | done |
 | 08 | v2-nebius-badge | Nebius badge from real calls | planned |
 | 09 | spike-policy-lookup | Spike 15 min: 10 stores | planned |
 | 10 | v3-find-policy | Find-policy server function | planned |
