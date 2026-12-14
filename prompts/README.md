@@ -68,8 +68,8 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 07 | v2-snap-ui | Snap/upload, fields fill, user confirms | done |
 | 08 | v2-nebius-badge | Nebius badge from real calls | done |
 | 09 | spike-policy-lookup | Spike 15 min: 10 stores | done |
-| 10 | v3-find-policy | Find-policy server function | planned |
-| 11 | v3-source-label-quote-check | Source label by code, quote check | planned |
+| 10 | v3-find-policy | Find-policy server function | done |
+| 11 | v3-source-label-quote-check | Source label by code, quote check | done |
 | 12 | v3-holiday-dates | Holiday end dates | planned |
 | 13 | v2-paste-code-first | Code first on pasted text (Nebius fallback only) | done |
 | 14 | v1-1-paste-by-code | Fix paste parsing by code (P8) | done |

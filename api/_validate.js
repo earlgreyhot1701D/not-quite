@@ -53,3 +53,31 @@ export function validateReadInput(body) {
 
   return { ok: true, error: null };
 }
+
+const MAX_STORE_CHARS = 80;
+
+function isRealIsoDate(val) {
+  if (typeof val !== 'string' || !ISO_DATE_RE.test(val)) return false;
+  const [y, m, d] = val.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+export function validatePolicyInput(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { ok: false, error: 'Send a JSON object with a store name.' };
+  }
+  if (typeof body.store !== 'string') {
+    return { ok: false, error: 'Store name is required.' };
+  }
+  const store = body.store.trim();
+  if (store.length < 1 || store.length > MAX_STORE_CHARS) {
+    return { ok: false, error: 'Store name must be between 1 and 80 characters.' };
+  }
+  if (body.purchaseDate !== undefined && body.purchaseDate !== null && body.purchaseDate !== '') {
+    if (!isRealIsoDate(body.purchaseDate)) {
+      return { ok: false, error: 'Purchase date must be a valid YYYY-MM-DD date.' };
+    }
+  }
+  return { ok: true, error: null, store };
+}
