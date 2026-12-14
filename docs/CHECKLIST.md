@@ -53,8 +53,8 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 ## Phase 4: v3 policy lookup
 - [x] OpenAI model ID from live docs: gpt-6-luna + web_search (DEC-002, Dec 12)
 - [x] Spike 15 min: 10 stores (PASS Dec 13, PR 17: gpt-6-luna 10/10 sourced, 5/5 holidays, citation retest 3/3 exact own domain via Option A; quote check: couldn't verify is the common path)
-- [ ] Find-policy server function (OpenAI web search)
-- [ ] Source label by code, quote check on real page
+- [x] Find-policy server function (OpenAI web search) (PR 18, Dec 13; Preview-only OpenAI env vars until preview QA passes)
+- [x] Source label by code, quote check on real page (PR 18, Dec 13; SSRF + robots.txt + lookalike guards)
 - [ ] Holiday end dates
 - [ ] Log v3
 

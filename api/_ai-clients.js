@@ -86,3 +86,109 @@ export async function nebiusChat({
     if (signal) signal.removeEventListener('abort', onExternalAbort);
   }
 }
+
+const OPENAI_TIMEOUT_MS = 25_000;
+const FRIENDLY_POLICY_UNAVAILABLE = 'Policy lookup is unavailable right now. Please enter your deadline by hand.';
+
+const POLICY_INSTRUCTIONS =
+  'Find the US retail return policy for the given store using web search, including any active 2026 holiday extended return window. ' +
+  'First write one short sentence summarizing the policy with a citation. ' +
+  'Then output ONE fenced ```json block with keys: ' +
+  'kind ("days" | "endDate" | "notFound"), days (integer 1-365 or null), endDate (YYYY-MM-DD or null), ' +
+  'windowStart (YYYY-MM-DD or null), windowEnd (YYYY-MM-DD or null), quote (one short exact verbatim sentence from the policy page, or null). ' +
+  'If the store has no fixed return time limit (for example Nordstrom), set kind to "notFound", days to null, and keep the verbatim quote explaining it. Never invent numbers.';
+
+export class OpenAIError extends Error {
+  constructor(message, status = 503, code = 'PROVIDER_ERROR') {
+    super(message);
+    this.name = 'OpenAIError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+export function parsePolicyJsonBlock(text) {
+  if (typeof text !== 'string' || !text.trim()) return null;
+  const fenced = text.match(/```json\s*([\s\S]*?)```/i) || text.match(/```\s*(\{[\s\S]*?\})\s*```/);
+  const candidate = fenced ? fenced[1] : null;
+  if (!candidate) return null;
+  try {
+    const parsed = JSON.parse(candidate);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function openaiPolicySearch({ store, signal, fetchFn = fetch }) {
+  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  const model = process.env.OPENAI_MODEL_ID?.trim();
+
+  if (!apiKey || !model) {
+    throw new OpenAIError(FRIENDLY_POLICY_UNAVAILABLE, 503, 'NOT_CONFIGURED');
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), OPENAI_TIMEOUT_MS);
+  const onExternalAbort = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener('abort', onExternalAbort, { once: true });
+  }
+
+  try {
+    const res = await fetchFn('https://api.openai.com/v1/responses', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        instructions: POLICY_INSTRUCTIONS,
+        input: store,
+        tools: [{ type: 'web_search' }],
+        max_tool_calls: 2,
+      }),
+      signal: controller.signal,
+    });
+
+    if (!res.ok) {
+      console.error(`openaiPolicySearch upstream HTTP ${res.status}`);
+      throw new OpenAIError(FRIENDLY_POLICY_UNAVAILABLE, 503, `UPSTREAM_${res.status}`);
+    }
+
+    const data = await res.json();
+    let outputText = typeof data?.output_text === 'string' ? data.output_text : '';
+    const citations = [];
+
+    for (const item of data?.output || []) {
+      if (item?.type !== 'message') continue;
+      for (const part of item.content || []) {
+        if (part?.type !== 'output_text') continue;
+        if (!outputText && typeof part.text === 'string') outputText = part.text;
+        for (const ann of part.annotations || []) {
+          if (ann?.type === 'url_citation' && typeof ann.url === 'string') {
+            citations.push({
+              url: ann.url,
+              title: typeof ann.title === 'string' ? ann.title : '',
+            });
+          }
+        }
+      }
+    }
+
+    return {
+      data: parsePolicyJsonBlock(outputText),
+      citations,
+    };
+  } catch (err) {
+    if (err instanceof OpenAIError) throw err;
+    const code = err?.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK_ERROR';
+    console.error(`openaiPolicySearch failed: ${code}`);
+    throw new OpenAIError(FRIENDLY_POLICY_UNAVAILABLE, 503, code);
+  } finally {
+    clearTimeout(timer);
+    if (signal) signal.removeEventListener('abort', onExternalAbort);
+  }
+}

@@ -28,7 +28,10 @@ function getGlobalDailyLimit() {
   return DEFAULT_GLOBAL_DAILY_LIMIT;
 }
 
-export async function checkRateLimit(request, { incrFn = defaultIncr, now = new Date() } = {}) {
+export async function checkRateLimit(
+  request,
+  { incrFn = defaultIncr, now = new Date(), prefix = 'nq' } = {}
+) {
   const salt = process.env.RATE_SALT?.trim();
   if (!salt) {
     return { allowed: false, resting: true };
@@ -44,13 +47,13 @@ export async function checkRateLimit(request, { incrFn = defaultIncr, now = new 
 
   // Check visitor limit first; only increment global counter if visitor is allowed
   // so one visitor cannot burn the global daily cap.
-  const visitorRes = await incrFn(`nq:v:${visitorHash}:${utcHour}`, VISITOR_TTL_SECONDS);
+  const visitorRes = await incrFn(`${prefix}:v:${visitorHash}:${utcHour}`, VISITOR_TTL_SECONDS);
   if (!visitorRes.ok || visitorRes.count > VISITOR_HOURLY_LIMIT) {
     return { allowed: false, resting: true };
   }
 
   const globalLimit = getGlobalDailyLimit();
-  const globalRes = await incrFn(`nq:g:${utcDate}`, GLOBAL_TTL_SECONDS);
+  const globalRes = await incrFn(`${prefix}:g:${utcDate}`, GLOBAL_TTL_SECONDS);
   if (!globalRes.ok || globalRes.count > globalLimit) {
     return { allowed: false, resting: true };
   }
