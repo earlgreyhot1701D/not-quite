@@ -48,11 +48,11 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Code first on pasted text: store, date, total by code; Nebius only for what code can't find (approved Dec 12; PR 15, Dec 13)
 - [x] Nebius badge from real calls (model, ms, tokens/sec), never hardcoded (PR 16, Dec 13)
 - [ ] Confirm usage in Nebius dashboard
-- [ ] Log v2
+- [x] Log v2 (logged Dec 13 19:09 as app "v4", v2 complete)
 
 ## Phase 4: v3 policy lookup
 - [x] OpenAI model ID from live docs: gpt-6-luna + web_search (DEC-002, Dec 12)
-- [ ] Spike 15 min: 10 stores
+- [x] Spike 15 min: 10 stores (PASS Dec 13, PR 17: gpt-6-luna 10/10 sourced, 5/5 holidays, citation retest 3/3 exact own domain via Option A; quote check: couldn't verify is the common path)
 - [ ] Find-policy server function (OpenAI web search)
 - [ ] Source label by code, quote check on real page
 - [ ] Holiday end dates
