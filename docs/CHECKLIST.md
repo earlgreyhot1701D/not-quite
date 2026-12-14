@@ -13,7 +13,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Connect coding agent (Builder MCP, app.merryshipmas.com/api/mcp) (Antigravity, Dec 12)
 - [x] Nebius Token Factory account + API key (Dec 12; key in password manager, goes into Vercel at Block 05)
 - [x] Nebius vision model ID from live catalog (nvidia/Nemotron-3.5-Super-VL, spike compares DeepSeek-V4.1-Flash-1017; why in docs/DECISIONS.md, Dec 12)
-- [ ] OpenAI key, $25 hard limit, $10 alert, prepaid
+- [x] OpenAI key, $25 hard limit, $10 alert, prepaid (confirmed by Shara Dec 13)
 - [x] Nebius spending limit/alert ($5 prepaid balance, budget "Not Quite" $5/month, alerts 50/80/100%, Dec 12)
 - [x] Pick build tool: Antigravity on this repo (Dec 12)
 - [x] Repo github.com/earlgreyhot1701D/not-quite is PUBLIC (Dec 12)
@@ -47,7 +47,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Snap/upload, fields fill, user confirms (PR 14, Dec 13; photo path wired to /api/read-receipt)
 - [x] Code first on pasted text: store, date, total by code; Nebius only for what code can't find (approved Dec 12; PR 15, Dec 13)
 - [x] Nebius badge from real calls (model, ms, tokens/sec), never hardcoded (PR 16, Dec 13)
-- [ ] Confirm usage in Nebius dashboard
+- [x] Confirm usage in Nebius dashboard (verified by Claude Dec 13: Nemotron listed, $0.02 used)
 - [x] Log v2 (logged Dec 13 19:09 as app "v4", v2 complete)
 
 ## Phase 4: v3 policy lookup
