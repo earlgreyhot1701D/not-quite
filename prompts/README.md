@@ -71,7 +71,7 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 10 | v3-find-policy | Find-policy server function | planned |
 | 11 | v3-source-label-quote-check | Source label by code, quote check | planned |
 | 12 | v3-holiday-dates | Holiday end dates | planned |
-| 13 | v2-paste-code-first | Code first on pasted text (Nebius fallback only) | planned (runs after 07) |
+| 13 | v2-paste-code-first | Code first on pasted text (Nebius fallback only) | done |
 | 14 | v1-1-paste-by-code | Fix paste parsing by code (P8) | done |
 | 15 | v1-1-calendar-time | Calendar alert at 9:00 AM (P12, proposed) | done |
 
