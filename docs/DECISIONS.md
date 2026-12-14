@@ -54,3 +54,5 @@ Confirmed by spike Dec 13 (docs/LEDGER.md): Nemotron PASS, DeepSeek FAIL; requir
 - Key: `OPENAI_API_KEY`, server-side only. Budget: $25 hard limit, $10 alert, prepaid.
 
 **Revisit when:** the spike results come in, a price changes, or OpenAI posts a deprecation date.
+
+Confirmed model Dec 13 (docs/LEDGER.md): keep `gpt-6-luna` (10/10 sourced, 5/5 holiday windows, ~$0.0135/lookup); quote check hit 3/10 (< 5/10 bar) due to retailer 403/429/timeout/JS blocks and `json_schema` omitting `url_citation` (use `web_search_call.action.sources` and plan UI for "couldn't verify" as common path).

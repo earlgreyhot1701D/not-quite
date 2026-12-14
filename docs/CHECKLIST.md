@@ -48,7 +48,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Code first on pasted text: store, date, total by code; Nebius only for what code can't find (approved Dec 12; PR 15, Dec 13)
 - [x] Nebius badge from real calls (model, ms, tokens/sec), never hardcoded (PR 16, Dec 13)
 - [ ] Confirm usage in Nebius dashboard
-- [ ] Log v2
+- [x] Log v2 (logged Dec 13 19:09 as app "v4", v2 complete)
 
 ## Phase 4: v3 policy lookup
 - [x] OpenAI model ID from live docs: gpt-6-luna + web_search (DEC-002, Dec 12)
