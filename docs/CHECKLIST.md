@@ -56,7 +56,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Find-policy server function (OpenAI web search) (PR 18, Dec 13; Preview-only OpenAI env vars until preview QA passes)
 - [x] Source label by code, quote check on real page (PR 18, Dec 13; SSRF + robots.txt + lookalike guards)
 - [x] Holiday end dates (PR 19, Dec 14; lib/deadline.js + parallel holidayQuote check + returns.<store> subdomain fix)
-- [ ] Log v3
+- [x] Log v3 (logged Dec 14 16:11 as app "v5", v3 complete)
 
 ## Phase 5: Real users
 - [ ] docs/LAUNCH.md
