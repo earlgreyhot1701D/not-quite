@@ -146,11 +146,12 @@ function modeFromLabel(label){return label==='store'?'official':label==='thirdPa
 function policy(){const f=app.querySelector('form');if(!f)return;const s=f.store.value||'the store';
  const dateLabel=f.querySelector('[name=deadline]').closest('label');f.querySelector('#deadline-row').append(dateLabel);
  const p=draft.policy;const q=p?.quote?String(p.quote).slice(0,300):null;const hq=p?.holidayQuote?String(p.holidayQuote).slice(0,300):null;const linkEl=p?.sourceUrl?safeSourceLink(p.sourceUrl):null;
- const calc=p?deadlineFor(f.purchase.value,p):{deadline:null,basis:null};
+ const calc=p?deadlineFor(f.purchase.value,p):{deadline:null,basis:null,laterUnverified:null};
  // windowStart/windowEnd cannot be checked against the page text; displayed so the user can confirm.
  const holApplies=calc.basis==='holiday'&&p?.endDate;
  const winNote=p?.windowStart&&p?.windowEnd?` (for purchases ${fmt(p.windowStart)} to ${fmt(p.windowEnd)})`:'';
  const holLine=holApplies?(p.holidayQuoteChecked?`Holiday return: until ${fmtFull(p.endDate)}${winNote}`:`Possibly until ${fmtFull(p.endDate)}, couldn't verify.${winNote}`):null;
+ const laterUnvLine=calc.laterUnverified&&calc.deadline?`Possibly until ${fmtFull(calc.laterUnverified)}, couldn't verify. Your deadline uses ${fmtFull(calc.deadline)} to be safe.`:null;
  let box;
  if(draft.policyLoading){
   f.mode.value='none';
@@ -170,6 +171,7 @@ function policy(){const f=app.querySelector('form');if(!f)return;const s=f.store
    q?h('p',{class:'small',text:`“${q}”`}):null,
    holApplies&&p.days?h('p',{class:'small'},h('strong',{text:holLine})):null,
    holApplies&&hq?h('p',{class:'small',text:`“${hq}”`}):null,
+   laterUnvLine?h('p',{class:'small',text:laterUnvLine}):null,
    linkEl);
  }else{
   f.mode.value='none';

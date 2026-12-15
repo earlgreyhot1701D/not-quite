@@ -1,4 +1,4 @@
-// Job: Verify lib/deadline.js boundary cases (day 0, holiday window edges, year rollover, leap day, later-of-both).
+// Job: Verify lib/deadline.js boundary cases and DEC-003 verification-aware later-of-both rule.
 
 import assert from 'node:assert/strict';
 import { deadlineFor } from '../lib/deadline.js';
@@ -8,15 +8,17 @@ const HOLIDAY_POLICY = {
   endDate: '2027-01-31',
   windowStart: '2026-11-01',
   windowEnd: '2026-12-24',
+  quoteChecked: true,
+  holidayQuoteChecked: true,
 };
 
 const checks = [
   [
     'day 0 / invalid inputs: missing purchase or empty policy returns null',
     () => {
-      assert.deepEqual(deadlineFor('', HOLIDAY_POLICY), { deadline: null, basis: null });
-      assert.deepEqual(deadlineFor('2026-12-14', { days: null, endDate: null }), { deadline: null, basis: null });
-      assert.deepEqual(deadlineFor('2026-12-14', { days: 0 }), { deadline: null, basis: null });
+      assert.deepEqual(deadlineFor('', HOLIDAY_POLICY), { deadline: null, basis: null, laterUnverified: null });
+      assert.deepEqual(deadlineFor('2026-12-14', { days: null, endDate: null }), { deadline: null, basis: null, laterUnverified: null });
+      assert.deepEqual(deadlineFor('2026-12-14', { days: 0 }), { deadline: null, basis: null, laterUnverified: null });
     },
   ],
   [
@@ -25,6 +27,7 @@ const checks = [
       assert.deepEqual(deadlineFor('2026-11-01', HOLIDAY_POLICY), {
         deadline: '2027-01-31',
         basis: 'holiday',
+        laterUnverified: null,
       });
     },
   ],
@@ -34,6 +37,7 @@ const checks = [
       assert.deepEqual(deadlineFor('2026-12-24', HOLIDAY_POLICY), {
         deadline: '2027-01-31',
         basis: 'holiday',
+        laterUnverified: null,
       });
     },
   ],
@@ -43,6 +47,7 @@ const checks = [
       assert.deepEqual(deadlineFor('2026-12-25', HOLIDAY_POLICY), {
         deadline: '2027-01-24',
         basis: 'days',
+        laterUnverified: null,
       });
     },
   ],
@@ -52,6 +57,7 @@ const checks = [
       assert.deepEqual(deadlineFor('2026-12-16', { days: 30 }), {
         deadline: '2027-01-15',
         basis: 'days',
+        laterUnverified: null,
       });
     },
   ],
@@ -61,23 +67,58 @@ const checks = [
       assert.deepEqual(deadlineFor('2028-02-28', { days: 1 }), {
         deadline: '2028-02-29',
         basis: 'days',
+        laterUnverified: null,
       });
       assert.deepEqual(deadlineFor('2028-02-29', { days: 30 }), {
         deadline: '2028-03-30',
         basis: 'days',
+        laterUnverified: null,
       });
     },
   ],
   [
-    'both apply: picks the later date (holiday wins over 30d; 90d wins over holiday)',
+    'DEC-003 (a): both apply, later verified -> uses later date',
     () => {
       assert.deepEqual(deadlineFor('2026-12-10', HOLIDAY_POLICY), {
         deadline: '2027-01-31',
         basis: 'holiday',
+        laterUnverified: null,
       });
       assert.deepEqual(
-        deadlineFor('2026-12-10', { ...HOLIDAY_POLICY, days: 90 }),
-        { deadline: '2027-03-10', basis: 'days' }
+        deadlineFor('2026-12-10', { ...HOLIDAY_POLICY, days: 90, quoteChecked: true, holidayQuoteChecked: true }),
+        { deadline: '2027-03-10', basis: 'days', laterUnverified: null }
+      );
+    },
+  ],
+  [
+    'DEC-003 (b): both apply, later unverified -> uses earlier date with laterUnverified set',
+    () => {
+      assert.deepEqual(
+        deadlineFor('2026-12-10', {
+          days: 30,
+          endDate: '2027-01-31',
+          windowStart: '2026-11-01',
+          windowEnd: '2026-12-24',
+          quoteChecked: true,
+          holidayQuoteChecked: false,
+        }),
+        { deadline: '2027-01-09', basis: 'days', laterUnverified: '2027-01-31' }
+      );
+    },
+  ],
+  [
+    'DEC-003 (c): Target-style (Dec 10, 90 days unverified, holiday Jan 24 unverified) -> 2027-01-24',
+    () => {
+      assert.deepEqual(
+        deadlineFor('2026-12-10', {
+          days: 90,
+          endDate: '2027-01-24',
+          windowStart: '2026-11-01',
+          windowEnd: '2026-12-24',
+          quoteChecked: false,
+          holidayQuoteChecked: false,
+        }),
+        { deadline: '2027-01-24', basis: 'holiday', laterUnverified: '2027-03-10' }
       );
     },
   ],
