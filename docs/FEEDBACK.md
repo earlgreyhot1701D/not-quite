@@ -32,3 +32,7 @@ Peer feedback from Merry Shipmas testers. Each note links to the fix it drove.
 - **Also seen in the shots:** the demo policy card repeats the whole pasted line as the store name. The calendar alert fires at 12:00 AM on the reminder day.
 - **Screenshots:** `docs/qa/2026-12-13-phone-check/` (before).
 - **Status:** fixed in v1.1 (https://github.com/earlgreyhot1701D/not-quite/commit/77dfc65). Paste parser splits commas and newlines with persistent helper text under the textarea; calendar alert now fires at 9:00 AM local (`TRIGGER:PT9H`, with same-day post-9AM safeguard).
+
+## #6 · Shara · Dec 14, 2026 (v3)
+- **What confused you?** Shara, Dec 14: couldn't get back to the home screen from the example.
+- **Status:** fixed. Added an "Exit example" banner on Home (removes only sample receipts, leaves real receipts intact) and made the "Not Quite." title a Home button on every screen.
