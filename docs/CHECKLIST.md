@@ -55,7 +55,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Spike 15 min: 10 stores (PASS Dec 13, PR 17: gpt-6-luna 10/10 sourced, 5/5 holidays, citation retest 3/3 exact own domain via Option A; quote check: couldn't verify is the common path)
 - [x] Find-policy server function (OpenAI web search) (PR 18, Dec 13; Preview-only OpenAI env vars until preview QA passes)
 - [x] Source label by code, quote check on real page (PR 18, Dec 13; SSRF + robots.txt + lookalike guards)
-- [ ] Holiday end dates
+- [x] Holiday end dates (PR 19, Dec 14; lib/deadline.js + parallel holidayQuote check + returns.<store> subdomain fix)
 - [ ] Log v3
 
 ## Phase 5: Real users

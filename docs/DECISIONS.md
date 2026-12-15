@@ -56,3 +56,7 @@ Confirmed by spike Dec 13 (docs/LEDGER.md): Nemotron PASS, DeepSeek FAIL; requir
 **Revisit when:** the spike results come in, a price changes, or OpenAI posts a deprecation date.
 
 Confirmed model Dec 13 (docs/LEDGER.md): keep `gpt-6-luna` (10/10 sourced, 5/5 holiday windows, ~$0.0135-$0.015/lookup). Citation retest PASS (3/3 exact own-domain `url_citation` annotations when `text.format: json_schema` is omitted; use Option A: 1 summary sentence + ```json block in plain text parsed by code so `url_citation` survives in 1 call). Quote check: "couldn't verify" is the common path due to retailer 403/429/timeout/JS blocks.
+
+## DEC-003 · Deadline rule when both windows apply (Dec 14, 2026)
+
+Deadline uses the later of two windows only when the later one is verified on the store's page; otherwise the earlier, with the later shown as possible (Shara, Dec 14).

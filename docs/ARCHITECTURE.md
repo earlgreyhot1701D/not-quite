@@ -161,7 +161,7 @@ shrinks photo before upload                 validate, rate-limit, counter
 |---|---|
 | Days | Deadline = purchase date + days. Example: bought Dec 16, 30 days, deadline Jan 15 |
 | End date | Deadline = the end date, if the purchase date falls inside the holiday window |
-| Both apply | The later of the two |
+| Both apply | The later of the two only when the later one is verified on the store's page; otherwise the earlier, with the later shown as possible (DEC-003, Dec 14) |
 | Event type | All-day date in the user's local calendar. No times, no time zones |
 | Urgency | Over 14 days green, 7 to 14 amber, 1 to 6 red, 0 red "Last day", below 0 grey "Window closed" |
 | Calendar | .ics is an all-day event (`VALUE=DATE`) with an alert 3 days before. Google link uses all-day dates |
