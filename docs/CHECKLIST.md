@@ -59,7 +59,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] Log v3 (logged Dec 14 16:11 as app "v5", v3 complete)
 
 ## Phase 5: Real users
-- [ ] docs/LAUNCH.md
+- [x] docs/LAUNCH.md (PR 20, Dec 14)
 - [x] First X post with live link (Dec 12, @clewlabs)
 - [ ] Outside-event users
 - [ ] Fix where people get stuck
