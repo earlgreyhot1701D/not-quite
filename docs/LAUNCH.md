@@ -19,7 +19,7 @@ Repo: https://github.com/earlgreyhot1701D/not-quite
 
 **For friends, family, and X:**
 
-> Got a gift or purchase that's not quite right? Snap or paste the receipt and Not Quite finds the store's return policy, shows where it found it, and sets your return deadline. No login, everything stays on your phone. https://not-quite.vercel.app/
+> Got a gift or purchase that's not quite right? Snap or paste the receipt and Not Quite finds the store's return policy, shows where it found it, and sets your return deadline. No login, your list stays on your phone. https://not-quite.vercel.app/
 
 Please describe what happened instead of sending receipt photos. Receipts carry names and card digits.
 
