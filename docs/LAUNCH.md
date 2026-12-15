@@ -12,14 +12,21 @@ Repo: https://github.com/earlgreyhot1701D/not-quite
 
 ## 2. What to send
 
-Use the v5 `try_message` text as the core invite:
+**For Merry Shipmas testers** (v5 `try_message`):
 
 > https://not-quite.vercel.app/
 > Try Not Quite. Can you check this change? “Return policy lookup is live: Not Quite searches the store's own site, shows the quote and link, checks it on the page, and handles holiday windows. Says so when it can't verify.”
 
-Ask two quick questions in reply:
+**For friends, family, and X:**
+
+> Got a gift or purchase that's not quite right? Snap or paste the receipt and Not Quite finds the store's return policy, shows where it found it, and sets your return deadline. No login, everything stays on your phone. https://not-quite.vercel.app/
+
+Please describe what happened instead of sending receipt photos. Receipts carry names and card digits.
+
+Ask three quick questions in reply:
 1. Did it work on your phone?
 2. What confused you, if anything?
+3. Which store did you try?
 
 ## 3. When
 
