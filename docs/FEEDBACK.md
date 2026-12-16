@@ -24,7 +24,7 @@ Peer feedback from Merry Shipmas testers. Each note links to the fix it drove.
 - **Did it work?** "Yes, smooth"
 - **What confused you?** "Example list is instantly clear, sorted 4/7/9/20 days. But no notifications — if I do not open app, deadline still passes. A calendar export or reminder would close loop; also data lost if browser cleared is scary."
 - **One thing you loved:** "Tag design with red/amber/green urgency and Returned/Keeping it two-tap decision is perfect — no account, no email inbox access needed."
-- **Status:** open. v1 already has a calendar export, but only right after saving a receipt, so it was missed. Candidate fixes: an Add to calendar button on every card, and a backup/restore file (or an honest storage line) for the data-loss worry.
+- **Status:** fixed. Active real cards on Home now include an "Add to calendar" button that exports the same `.ics` reminder as the Saved screen (example cards and Done items stay uncluttered). Backup/restore remains a v2 stub, and the app states plainly that data stays on this device only.
 
 ## #5 · Shara (self, phone check) · Dec 13, 2026, 9:48 AM PT (v1)
 - **Did it work?** Mostly. Save, Return by date, and the calendar export work.
@@ -36,3 +36,7 @@ Peer feedback from Merry Shipmas testers. Each note links to the fix it drove.
 ## #6 · Shara · Dec 14, 2026 (v3)
 - **What confused you?** Shara, Dec 14: couldn't get back to the home screen from the example.
 - **Status:** fixed. Added an "Exit example" banner on Home (removes only sample receipts, leaves real receipts intact) and made the "Not Quite." title a Home button on every screen.
+
+## #7 · Shara · Dec 14, 2026 (v3)
+- **What confused you?** Shara, Dec 14: couldn't spot a home button.
+- **Status:** fixed. Added a visible "⌂ Home" label next to the "Not Quite." title on every screen except Home (keeping `aria-label="Home"`).

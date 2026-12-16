@@ -74,5 +74,6 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 13 | v2-paste-code-first | Code first on pasted text (Nebius fallback only) | done |
 | 14 | v1-1-paste-by-code | Fix paste parsing by code (P8) | done |
 | 15 | v1-1-calendar-time | Calendar alert at 9:00 AM (P12, proposed) | done |
+| 16 | stretch-polish | Stretch polish (card calendar, robots.txt, home cue, working state, SEO) | done |
 
 Update the status here (planned, in progress, done) in the same commit as the code.
