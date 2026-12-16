@@ -2,7 +2,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "test": "node scripts/check-contract.mjs && node scripts/check-parse-text.mjs && node scripts/check-policy.mjs && node scripts/check-deadline.mjs && node scripts/smoke-ui.mjs"
+    "test": "node scripts/check-contract.mjs && node scripts/check-parse-text.mjs && node scripts/check-policy.mjs && node scripts/check-deadline.mjs && node scripts/check-clean-store.mjs && node scripts/smoke-ui.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
