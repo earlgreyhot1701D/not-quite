@@ -19,6 +19,7 @@ const MIME = {
   '.css': 'text/css; charset=utf-8',
   '.png': 'image/png',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
 };
 
@@ -127,6 +128,18 @@ try {
   check('First visit shows "Add your own receipt" as primary button', primaryBtnText === 'Add your own receipt', primaryBtnText || '');
   const h1Count = await page.locator('h1').count();
   check('Exactly one h1 after load', h1Count === 1, `h1Count=${h1Count}`);
+  const manifestHref = await page.locator('link[rel="manifest"]').getAttribute('href');
+  const manifestRes = manifestHref ? await fetch(new URL(manifestHref, baseUrl)) : null;
+  const manifestJson = manifestRes && manifestRes.ok ? await manifestRes.json() : null;
+  const manifestCT = manifestRes ? manifestRes.headers.get('content-type') || '' : '';
+  check(
+    'Manifest link exists and manifest parses',
+    manifestHref === '/manifest.webmanifest' &&
+      manifestCT.includes('manifest+json') &&
+      manifestJson?.name === 'Not Quite.' &&
+      manifestJson?.display === 'standalone',
+    `href=${manifestHref}, ct=${manifestCT}`
+  );
   await runAxe(page, 'home');
 
   // 2. Add screen: axe-core + "⌂ Home" returns home
@@ -227,7 +240,36 @@ try {
   }, htmlStore);
   check('Store name with HTML renders as literal text, not markup', htmlCheck.foundText && htmlCheck.childElements === 0, JSON.stringify(htmlCheck));
 
-  // 10. Zero console or page errors
+  // 10. CSV export: downloads header + Zappos + escaped =SUM(1), excludes example rows, read-only localStorage
+  await page.evaluate(() => {
+    const arr = JSON.parse(localStorage.getItem('not-quite-v2') || '[]');
+    arr.push({ id: 'realformula', store: '=SUM(1)', item: 'Calc Test', purchase: '2026-12-10', total: '10.00', deadline: '2027-01-09', reminder: '3' });
+    arr.push({ id: 'sample0', store: 'Harbor Goods', item: 'Example Throw', purchase: '2026-12-01', total: '25.00', deadline: '2026-12-31', reminder: '3' });
+    localStorage.setItem('not-quite-v2', JSON.stringify(arr));
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  const storageBeforeExport = await page.evaluate(() => localStorage.getItem('not-quite-v2'));
+  await page.click('.management summary');
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.click('button[data-action="export-csv"]'),
+  ]);
+  const csvPath = await csvDownload.path();
+  const csvText = fs.readFileSync(csvPath, 'utf8');
+  const storageAfterExport = await page.evaluate(() => localStorage.getItem('not-quite-v2'));
+  const csvLines = csvText.trimEnd().split('\r\n');
+  check(
+    'CSV export downloads header, Zappos row, escaped =SUM(1), excludes examples, leaves localStorage intact',
+    /^not-quite-returns-\d{4}-\d{2}-\d{2}\.csv$/.test(csvDownload.suggestedFilename()) &&
+      csvLines[0] === 'store,item,purchase_date,total,return_by,status,reminder_days' &&
+      csvText.includes('Zappos,Nike shoes,2026-12-10,44.96,2027-02-08,,3') &&
+      csvText.includes("'=SUM(1),Calc Test,2026-12-10,10.00,2027-01-09,,3") &&
+      !csvText.includes('Example Throw') &&
+      storageBeforeExport === storageAfterExport,
+    `file=${csvDownload.suggestedFilename()}, rows=${csvLines.length - 1}`
+  );
+
+  // 11. Zero console or page errors
   check('Zero console or page errors', consoleErrors.length === 0, consoleErrors.join('; '));
 } finally {
   if (browser) await browser.close();

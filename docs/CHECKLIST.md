@@ -67,6 +67,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] robots.txt (P4, PR 22, Dec 15; Allow /, Disallow /api/, Content-Signal)
 - [x] UI smoke test committed + GitHub Action runs all tests on every PR (Dec 15; Playwright + axe-core WCAG 2.2 AA)
 - [x] Small Buy me a coffee link on Home + README (no payments in app) (Dec 15)
+- [x] v8: Home Screen app (manifest), clean ALL-CAPS store names, Export my list (CSV); import stays a stub (Dec 15)
 
 ## Phase 6: Submit by Fri Dec 18
 - [ ] Live URL, /u.js, public repo shows api.tokenfactory.nebius.com/v1 + NEBIUS_MODEL_ID

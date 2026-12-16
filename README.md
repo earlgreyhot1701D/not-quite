@@ -37,9 +37,9 @@ No login. Your list stays on your phone. Built for **Merry Shipmas 2026** (NERDC
 
 ## Tests
 
-`npm test` runs **64 checks** with zero real AI calls (mocked APIs):
-- 4 unit scripts: receipt contract (`10`), paste parser and merge (`14`), policy source/SSRF/quote guards (`14`), and deadline math (`9`).
-- Headless Playwright UI smoke test (`scripts/smoke-ui.mjs`, `17` checks at `390px`) including `axe-core` on Home, Add, Paste, Check, and Saved.
+`npm test` runs **73 checks** with zero real AI calls (mocked APIs):
+- 5 unit scripts: receipt contract (`10`), paste parser and merge (`14`), policy source/SSRF/quote guards (`14`), deadline math (`9`), and store-name cleaning + CSV export (`7`).
+- Headless Playwright UI smoke test (`scripts/smoke-ui.mjs`, `19` checks at `390px`) including `axe-core` on Home, Add, Paste, Check, and Saved, manifest check, and CSV export.
 - Accessibility: passes automated WCAG 2.2 AA checks (`axe-core`).
 - Deliberate breakage (missing card calendar button, blank empty-paste error, and `aria-label` mismatch before fixing WCAG 2.5.3) was shown to fail the suite.
 - GitHub Actions (`.github/workflows/test.yml`) runs `npm test` on every pull request and push to `main`.
@@ -53,6 +53,7 @@ No login. Your list stays on your phone. Built for **Merry Shipmas 2026** (NERDC
 - **v5 (Dec 14, PRs #17-#19):** Live OpenAI policy lookup, code-assigned source label, server-side quote check, and holiday return windows (`DEC-003`).
 - **v6 (Dec 14, PR #21):** "Exit example" banner on Home and tappable "Not Quite." title to return home.
 - **v7 (Dec 15, PR #22):** "Add to calendar" on every active card, visible "⌂ Home" cue, policy lookup working state, `robots.txt`, and search metadata.
+- **v8 (Dec 15):** Home Screen app (`manifest.webmanifest`), cleaner ALL-CAPS store names on receipt reads, Export my list (CSV) with formula-injection protection, and Buy me a coffee link.
 
 ## Run it yourself
 
@@ -80,7 +81,7 @@ With Vercel's Upstash integration, the Redis variables may be named `KV_REST_API
 ## Known limitations
 
 - Photo reading is not yet tested on every phone
-- No backup or export yet
+- Export to CSV; no import yet
 - The list stays on one device (browser storage only)
 - Store names keep the receipt's capitalization (for example, "ZAPPOS")
 - Calendar reminders fire at 9:00 AM local time
