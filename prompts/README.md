@@ -77,5 +77,6 @@ The live app at https://not-quite.vercel.app is the locked look. Before a UI blo
 | 16 | stretch-polish | Stretch polish (card calendar, robots.txt, home cue, working state, SEO) | done |
 | 17 | ci-smoke | UI smoke test + axe-core + GitHub Action CI | done |
 | 18 | readme-refresh | Refresh README.md to match live v7 codebase | done |
+| 19 | coffee-link | Small Buy me a coffee link on Home + README | done |
 
 Update the status here (planned, in progress, done) in the same commit as the code.
