@@ -63,6 +63,8 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] First X post with live link (Dec 12, @clewlabs)
 - [ ] Outside-event users
 - [ ] Fix where people get stuck
+- [x] Add to calendar on every card (P9, PR 22, Dec 15; answers note #4)
+- [x] robots.txt (P4, PR 22, Dec 15; Allow /, Disallow /api/, Content-Signal)
 
 ## Phase 6: Submit by Fri Dec 18
 - [ ] Live URL, /u.js, public repo shows api.tokenfactory.nebius.com/v1 + NEBIUS_MODEL_ID
@@ -77,8 +79,7 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 
 ## Proposed lines (NOT added until Shara approves)
 - P3 (Phase 5, as an "if ahead of schedule" shelf, ranked): privacy line on Add receipt; Tally feedback link; iPhone Add to Home Screen tip + manifest; Google Calendar link next to .ics. All are architecture MUSTs missing from this list.
-- P4 (Phase 5): robots.txt (allow pages, Disallow /api/ so crawlers never trigger paid AI calls) + a short llms.txt. agents.txt skipped (only an IETF draft).
-- P9 (Phase 2, answers note #4): "Add to calendar" on every card, not only right after saving.
+- P4 (Phase 5): short llms.txt (robots.txt shipped in PR 22). agents.txt skipped (only an IETF draft).
 - P10 (Phase 2 or shelf, answers note #4): backup file. Manage data gets "Save a backup" and "Restore backup" (JSON), plus a plain line that data lives only in this browser.
 - P5 (Phase 3/4): tiny eval set. Keep the spike's 5 receipts and 10 stores as fixtures/eval/ with expected answers and one script that scores them. Rerun whenever NEBIUS_MODEL_ID or OPENAI_MODEL_ID changes.
 
