@@ -93,4 +93,4 @@ With Vercel's Upstash integration, the Redis variables may be named `KV_REST_API
 - [Launch plan](docs/LAUNCH.md)
 - [Build prompts](prompts/README.md)
 
-[About](https://clewlabs.org) · AI assisted. Human approved. Built by [@earlgreyhot1701D](https://github.com/earlgreyhot1701D).
+[About](https://clewlabs.org) · [Like Not Quite? Buy me a coffee](https://buymeacoffee.com/earlgreyhot1701d) · AI assisted. Human approved. Built by [@earlgreyhot1701D](https://github.com/earlgreyhot1701D).
