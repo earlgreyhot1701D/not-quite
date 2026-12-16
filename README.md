@@ -22,4 +22,7 @@ Built for **Merry Shipmas 2026** (NERDCONF), Open build + Nebius.
 - Store names keep the receipt's capitalization (for example, "ZAPPOS")
 - Calendar reminders fire at 9:00 AM local time
 
+## Tests
+Run `npm test` to execute all unit checks (receipt contract, text parser and merge, policy source/SSRF/quote guards, and deadline math) plus the headless Playwright UI smoke test (`scripts/smoke-ui.mjs`) with mocked APIs and `axe-core` WCAG 2.2 AA accessibility checks on every screen. GitHub Actions (`.github/workflows/test.yml`) runs `npm test` automatically on every pull request and push to `main`.
+
 AI assisted. Human approved. Built by [@earlgreyhot1701D](https://github.com/earlgreyhot1701D).
