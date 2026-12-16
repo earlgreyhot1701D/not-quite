@@ -15,4 +15,11 @@ Built for **Merry Shipmas 2026** (NERDCONF), Open build + Nebius.
 - v2: real receipt reading on Nebius Token Factory (open model, vision)
 - v3: live policy lookup with a cited source
 
+## Known limitations
+- Photo reading is not yet tested on every phone
+- No backup or export yet
+- The list stays on one device (browser storage only)
+- Store names keep the receipt's capitalization (for example, "ZAPPOS")
+- Calendar reminders fire at 9:00 AM local time
+
 AI assisted. Human approved. Built by [@earlgreyhot1701D](https://github.com/earlgreyhot1701D).
