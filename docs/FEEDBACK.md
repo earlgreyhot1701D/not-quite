@@ -40,3 +40,8 @@ Peer feedback from Merry Shipmas testers. Each note links to the fix it drove.
 ## #7 · Shara · Dec 14, 2026 (v3)
 - **What confused you?** Shara, Dec 14: couldn't spot a home button.
 - **Status:** fixed. Added a visible "⌂ Home" label next to the "Not Quite." title on every screen except Home (keeping `aria-label="Home"`).
+
+## #8 · @duc-34 · Dec 19, 2026, 1:18 PM PT (v8)
+- **What happened?** Pasted a Target receipt (Dec 9, $24.99). Deadline Mar 9, 2027 from the 90-day policy, 3-day reminder, and Add to calendar all worked. Task completed: "Yes, smooth."
+- **Suggestion:** show the year on the saved deadline tag, since "Mar 9" alone could be ambiguous.
+- **Status:** open, after judging. Features are frozen on v8 during judging (Dec 21 to 23). Replied and marked resolved in the Merry Shipmas inbox Dec 20.

@@ -61,8 +61,8 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 ## Phase 5: Real users
 - [x] docs/LAUNCH.md (PR 20, Dec 14)
 - [x] First X post with live link (Dec 12, @clewlabs)
-- [ ] Outside-event users
-- [ ] Fix where people get stuck
+- [x] Outside-event users (X post + friends/family email Dec 14; 31 real users at submit)
+- [x] Fix where people get stuck (PR 21, Dec 14: Exit example + Home label, notes #6 and #7)
 - [x] Add to calendar on every card (P9, PR 22, Dec 15; answers note #4)
 - [x] robots.txt (P4, PR 22, Dec 15; Allow /, Disallow /api/, Content-Signal)
 - [x] UI smoke test committed + GitHub Action runs all tests on every PR (Dec 15; Playwright + axe-core WCAG 2.2 AA)
@@ -70,11 +70,11 @@ Plan + agent prompts: repo docs/BUILD-PLAN.md and prompts/ (mirror of this list:
 - [x] v8: Home Screen app (manifest), clean ALL-CAPS store names, Export my list (CSV); import stays a stub (Dec 15)
 
 ## Phase 6: Submit by Fri Dec 18
-- [ ] Live URL, /u.js, public repo shows api.tokenfactory.nebius.com/v1 + NEBIUS_MODEL_ID
-- [ ] Launch proof, new-this-week proof, lessons learned
-- [ ] 2/2/1 complete
-- [ ] Submit in app
-- [ ] Tell X followers voting opens Sat Dec 19 midnight PST (never buy/fake votes)
+- [x] Live URL, /u.js, public repo shows api.tokenfactory.nebius.com/v1 + NEBIUS_MODEL_ID
+- [x] Launch proof, new-this-week proof, lessons learned
+- [x] 2/2/1 complete
+- [x] Submit in app (sealed Wed Dec 16, 7:55 PM PST, receipt NOT-QUITE-R1, judging v8; demo https://youtu.be/CZFse2Gw6Qg)
+- [x] Tell X followers voting opens Sat Dec 19 midnight PST (never buy/fake votes) (done Dec 20)
 
 ## After
 - [ ] Sat Dec 26: 25 receipts processed check
