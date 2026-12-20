@@ -4,6 +4,8 @@ Track return deadlines from receipt photos or pasted text, check store return po
 
 Live app: https://not-quite.vercel.app/
 
+Demo video (55 s): https://youtu.be/CZFse2Gw6Qg
+
 No login. Your list stays on your phone. Built for **Merry Shipmas 2026** (NERDCONF), Open build + Nebius Power-Up.
 
 ## How it works
